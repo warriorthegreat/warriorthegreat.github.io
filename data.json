@@ -1,0 +1,79 @@
+{
+  "home": {
+    "name": "Zhang Kun Jie (Alvin)",
+    "subtitle": "國立臺灣大學圖書資訊學系研究所 | SNA Lab"
+  },
+  "about": [
+    "目前就讀於國立臺灣大學圖書資訊學系研究所，身份為：",
+    "唐牧群教授設立之SNA Lab成員， 主要職責為研究資料搜集與資訊視覺化",
+    "個人興趣：使用AI進行金融資料分析，使用yfinance API打造綜合多指標的股票分析網站，搭建於Streamlit。",
+    "目前興趣：研究造私人資訊儀錶板與事務自動化"
+  ],
+  "education": [
+    {
+      "school": "National Taiwan University (NTU)",
+      "degree": "Master of Library and Information Science",
+      "period": "Sep 2024 – Present"
+    },
+    {
+      "school": "National Taiwan University (NTU)",
+      "degree": "Bachelor of History",
+      "period": "Sep 2018 – Jun 2023"
+    }
+  ],
+  "internship": [
+    {
+      "role": "Educational Intern — 新北市立福和國中",
+      "period": "Aug 2023 – Jan 2024",
+      "description": "透過這項半年實習，我取得了教育部核發的教師證，具有教育專業，並具有以下事務之能力。",
+      "items": [
+        "系統化教學： 將碎片化、無脈絡的歷史知識轉化為系統性架構，提升學生理解能力，並輔以遊戲設計進行教學。",
+        "AI 行政優化： 使用 AI 工具輔助處理重複性行政事務，如快速打造一百五十天會考衝刺標語。",
+        "媒體實作： 與實習夥伴進行校園宣導，個人進行圖書推廣影片之剪輯製作。",
+        "活動主持： 主持新生引導活動與弱勢生期末手作工作坊，展現溝通與帶動特質。"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full-time Research Assistant — Dept. of LIS, NTU",
+      "period": "Aug 2025 – Present",
+      "items": [
+        "資料爬取規劃與自動化： ，規劃研究資料處理流程，透過AI與Python Selenium 進行資料自動爬取與清理。",
+        "研究資料視覺化：透過Neo4j視覺化研究資料，確保大規模數據採集之準確性與穩定性。",
+        "交辦事項：，e.g. 硬體購買、設置管理.."
+      ]
+    },
+    {
+      "role": "Part-time Student Assistant — Dept. of LIS, NTU",
+      "period": "Mar 2025 – Aug 2025",
+      "items": [
+        "AI 輔助開發： 運用 Generative AI (DALL·E, ChatGPT) 處理部門文件與設計視覺化素材。",
+        "資訊視覺化： 使用 XMind 梳理邏輯架構，並透過 Gamma 工具優化行政簡報之呈現效果。"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "name": "Python程式設計基礎課程 / Python programming foundation (IM1011-04)",
+      "period": "113-1 , 2024/9-2025/12",
+      "project": "AI 驅動的文字情感分析應用",
+      "desc": "本期末專案旨在利用Python結合AI的應用進行論壇財經版面相關討論的趨勢捕捉，達到為論壇使用者過濾大量資訊、統整重點的目的，透過Python程式模組的撰寫，最終達成針對Reddit論壇Stocks看板熱門文章標題的抓取和進一步正負向關鍵詞的成果。"
+    },
+    {
+      "name": "Web APP開發 / Web Application Programming (IM 5608)",
+      "period": "113-2 , 2025/2, predicted finish at 2025/6",
+      "project": "以 GenAI 驅動的軟裝家具風格搭配網站",
+      "desc": "由於台灣房價水位高，首購族預算吃緊，因此希望能透過創建一個網站依據相片推薦家具的網站，讓大家不需色彩知識也能透過軟裝家具的推薦找出適合的搭配，並透過商品價格的明示弭平資訊落差。我扮演PM的角色，協調前端與後端溝通、追蹤工作進度、專案發想設計。網站測試結果已成功實現多項核心功能，包括使用者登入驗證、圖片辨識並搜尋對應家具風格與色調的能力，以及從輸入文本中提取可能的家具風格，進一步搜尋對應商品的功能。雖然在圖像品質較差或不清晰的情況下，仍存在模型無法正確辨識的風險，但在測試中，我們發現對於一般品質的家具照片，系統仍能穩定且準確地進行辨識與搜尋。"
+    },
+    {
+      "name": "量化研究與統計分析 / Quantitative Research and Statistical Analysis (LIS 5045)",
+      "period": "113-2 , 2025/2, predicted finish at 2025/6",
+      "project": "",
+      "desc": ""
+    }
+  ],
+  "contact": {
+    "email": "r12126022@ntu.edu.tw"
+  }
+}
