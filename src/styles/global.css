@@ -55,3 +55,11 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .prose th, .prose td { border-bottom: 1px solid #cfd6d2; padding: 10px 22px 10px 0; text-align: left; vertical-align: top; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { animation: none !important; transition: none !important; } }
+
+/* 首頁：不用材質，強調色 --mark 只標出資料重點 */
+body.plain { --ink: #14233b; --soft: #526077; --stone: #f0f3f7; --verde: #14233b; --brass: #45628c; --mark: #d63f27; --bar-base: #a5b4c8; --bar-more: var(--mark); }
+.plain .button:hover { background: #2b4168; }
+.plain header { background: var(--stone); }
+.plain footer .mail { color: #fff; }
+.plain footer a { text-decoration-color: #8fa6c8; }
+.plain footer :focus-visible { outline-color: #fff; }

@@ -5,8 +5,8 @@ import { getImage } from 'astro:assets';
 import profile from '../data/profile.json';
 import verde from '../assets/marble-verde.webp';
 
-interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean; over?: boolean }
-const { title, description = '張焜傑（Alvin），臺大圖書資訊學研究所碩士生。資料蒐集、建模與視覺化的作品與文章。', type = 'website', image = '/image.jpeg', noindex = false, over = false } = Astro.props;
+interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean; plain?: boolean }
+const { title, description = '張焜傑（Alvin），臺大圖書資訊學研究所碩士生。資料蒐集、建模與視覺化的作品與文章。', type = 'website', image = '/image.jpeg', noindex = false, plain = false } = Astro.props;
 const fullTitle = title ? `${title}｜張焜傑 Alvin` : '張焜傑 Alvin｜資料蒐集、建模與視覺化';
 const url = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -30,16 +30,16 @@ const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:locale" content="zh_TW" />
   </head>
-  <body>
+  <body class:list={{ plain }}>
     <a class="skip" href="#main">跳到主要內容</a>
-    <header class:list={{ over }}>
+    <header>
       <a class="name" href="/">張焜傑</a>
       <nav aria-label="主選單">
         {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer id="contact" style={`background-image:linear-gradient(90deg,rgb(20 45 38 / .82),rgb(20 45 38 / .35) 60%,transparent),url(${slab.src})`}>
+    <footer id="contact" style={plain ? undefined : `background-image:linear-gradient(90deg,rgb(20 45 38 / .82),rgb(20 45 38 / .35) 60%,transparent),url(${slab.src})`}>
       <h2>想聊研究、資料<br />或工作機會，請寫信給我。</h2>
       <a class="mail" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
       <div class="end">
@@ -51,7 +51,6 @@ const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
 </html>
 <style>
   header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px var(--edge); }
-  header.over { position: absolute; inset: 0 0 auto; z-index: 3; }
   .name { font-size: 1.25rem; font-weight: 600; text-decoration: none; padding-block: 8px; white-space: nowrap; }
   nav { display: flex; gap: clamp(14px, 3vw, 40px); }
   nav a { text-decoration: none; padding-block: 10px; white-space: nowrap; }

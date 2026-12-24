@@ -1,0 +1,33 @@
+---
+// 0050 在不同進場日買進、持有一年後的報酬率
+import data from '../data/entry-returns.json';
+const t = (s: string | number) => new Date(String(s)).getTime();
+const start = t('2015-01-01'), end = t('2026-01-01'), top = 160, bottom = -45;
+const x = (s: string | number) => ((t(s) - start) / (end - start)) * 100;
+const y = (v: number) => ((top - v) / (top - bottom)) * 100;
+const line = data.points.map(([day, v], i) => `${i ? 'L' : 'M'}${x(day).toFixed(2)} ${y(Number(v)).toFixed(2)}`).join('');
+const show = (s: string | number) => { const [a, b, c] = String(s).split('-').map(Number); return `${a}/${b}/${c}`; };
+const [worstDay, worst] = data.worst, [bestDay, best] = data.best;
+---
+<div class="chart" role="img" aria-label={`0050 持有一年的報酬率折線圖：最差是 ${show(worstDay)} 進場，${worst}%；最好是 ${show(bestDay)} 進場，+${best}%`}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    {[150, 100, 50, 0].map((v) => <path d={`M0 ${y(v)}H100`} stroke={v ? '#d3dae4' : '#526077'} stroke-width="1" />)}
+    <path d={line} stroke="#14233b" stroke-width="1.8" fill="none" stroke-linejoin="round" />
+  </svg>
+  {[150, 100, 50, 0].map((v) => <span class="y" style={`top:${y(v)}%`}>{v}%</span>)}
+  {[2015, 2017, 2019, 2021, 2023, 2025].map((v) => <span class="x" style={`left:${x(`${v}-01-01`)}%`}>{v}</span>)}
+  <i style={`left:${x(worstDay)}%;top:${y(Number(worst))}%`}></i><i style={`left:${x(bestDay)}%;top:${y(Number(best))}%`}></i>
+  <p style={`right:${100 - x(worstDay) + 2}%;top:${y(Number(worst)) - 5}%`}><strong>−{Math.abs(Number(worst))}%</strong>{show(worstDay)} 進場</p>
+  <p style={`right:${100 - x(bestDay) + 3}%;top:${y(Number(best)) - 5}%`}><strong>+{best}%</strong>{show(bestDay)} 進場</p>
+</div>
+<style>
+  .chart { position: relative; height: clamp(230px, 20vw, 300px); margin: 8px 0 44px 46px; font-size: .875rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  svg { width: 100%; height: 100%; overflow: visible; }
+  path { vector-effect: non-scaling-stroke; }
+  span { position: absolute; color: var(--soft); }
+  .y { right: calc(100% + 8px); translate: 0 -50%; }
+  .x { top: calc(100% + 8px); }
+  i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--mark); translate: -50% -50%; }
+  p { position: absolute; text-align: right; white-space: nowrap; }
+  strong { display: block; font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: var(--mark); }
+</style>

@@ -1,0 +1,104 @@
+---
+import Isrc from './Isrc.astro';
+import EntryChart from './EntryChart.astro';
+const topics = [
+  ['音樂', '一組歌曲代碼，記錄了哪些資訊？'],
+  ['投資', '換個進場時間，結果還一樣嗎？'],
+  ['匯率', '多換一次匯，會多付多少？'],
+  ['網路討論', '怎麼快速看出網友對股市的看法？'],
+];
+const total = 154200, one = Math.round(total * 0.01);
+const trades = [1, 2, 3, 4].map((n) => [n, Math.round(total * (1 - 0.99 ** n))]);
+const most = trades[3][1];
+---
+<div class="questions">
+  <div class="tabs" role="tablist" aria-label="選擇一個問題">
+    {topics.map(([topic, q], i) => <button type="button" role="tab" id={`q-tab-${i}`} aria-controls={`q-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><b>{topic}</b><span>{q}</span></button>)}
+  </div>
+  <div class="panels">
+    <section role="tabpanel" id="q-0" aria-labelledby="q-tab-0" tabindex="0">
+      <p class="q">{topics[0][1]}</p>
+      <h2>ISRC 用四段字元，標明一份錄音的身分</h2>
+      <Isrc />
+      <p class="note">示範代碼，點選任一段看說明。</p>
+    </section>
+    <section role="tabpanel" id="q-1" aria-labelledby="q-tab-1" tabindex="0" hidden>
+      <p class="q">{topics[1][1]}</p>
+      <h2>同樣持有一年，進場日不同，結果可以差很多</h2>
+      <EntryChart />
+      <p class="note">0050 在各進場日買進、持有一年後的報酬率，已還原股息與分割。進場日為 2015 年 1 月至 2025 年 12 月，資料來自 Yahoo Finance。不是投資建議。</p>
+    </section>
+    <section role="tabpanel" id="q-2" aria-labelledby="q-tab-2" tabindex="0" hidden>
+      <p class="q">{topics[2][1]}</p>
+      <h2>每多換一次，就再扣大約 1,500 日圓</h2>
+      <ol class="bars">{trades.map(([n, loss]) => <li>
+        <span>換 {n} 次</span>
+        <div><i style={`width:${(one / most) * 100}%`}></i><i class="extra" style={`width:${((loss - one) / most) * 100}%`}></i></div>
+        <span class="n">{loss.toLocaleString('zh-TW')}</span>
+      </li>)}</ol>
+      <p class="note">示範：1,000 美元換日圓，以 1 比 154.2、每次手續費 1% 計算。長條是被扣掉的日圓，紅色是多換的部分。</p>
+    </section>
+    <section role="tabpanel" id="q-3" aria-labelledby="q-tab-3" tabindex="0" hidden>
+      <p class="q">{topics[3][1]}</p>
+      <h2>把大量標題，整理成正向與負向的關鍵詞</h2>
+      <dl>
+        <dt>資料</dt><dd>Reddit 的 Stocks 看板熱門文章標題</dd>
+        <dt>做法</dt><dd>用 Python 抓取，再用 AI 分析文字的情感傾向</dd>
+        <dt>產出</dt><dd>正向與負向的關鍵詞</dd>
+      </dl>
+      <p class="note">Python 程式設計基礎課程的期末專案。</p>
+    </section>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.questions').forEach((box) => {
+    const tabs = [...box.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const panels = [...box.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+    const pick = (n: number) => tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === n));
+      tab.tabIndex = i === n ? 0 : -1;
+      panels[i].hidden = i !== n;
+    });
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => pick(i));
+      tab.addEventListener('keydown', (e) => {
+        const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : step ? (i + step + tabs.length) % tabs.length : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        pick(next);
+        tabs[next].focus();
+      });
+    });
+  });
+</script>
+<style>
+  .questions { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(36px, 5vw, 84px); align-items: start; }
+  .tabs { display: grid; gap: 6px; }
+  .tabs button { font: inherit; text-align: left; color: var(--soft); background: none; border: 0; padding: 15px 20px; cursor: pointer; line-height: 1.5; }
+  .tabs b, .tabs span { display: block; font-weight: 400; }
+  .tabs span { font-size: 1.1875rem; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected='true'] { background: var(--ink); color: #fff; }
+  .panels { background: #fff; padding: clamp(24px, 2.4vw, 36px) clamp(24px, 3vw, 44px); min-height: 486px; }
+  .q { display: none; }
+  h2 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); margin-bottom: 22px; }
+  .note { color: var(--soft); font-size: .9375rem; line-height: 1.7; }
+  .bars { display: grid; gap: 22px; margin-block: 36px 32px; }
+  .bars li { display: grid; grid-template-columns: 4em minmax(0, 1fr) 3.4em; gap: 14px; align-items: center; font-variant-numeric: tabular-nums; }
+  .bars div { display: flex; height: 42px; }
+  .bars i { background: var(--bar-base); }
+  .bars .extra { background: var(--mark); }
+  .n { text-align: right; font-weight: 500; }
+  dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 22px 16px; font-size: 1.25rem; margin-block: 40px; }
+  dt { color: var(--soft); }
+  @media (max-width: 860px) {
+    .questions { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .tabs { grid-template-columns: repeat(4, auto); gap: 0; }
+    .tabs button { text-align: center; padding: 11px 4px; white-space: nowrap; }
+    .tabs span { display: none; }
+    .q { display: block; color: var(--soft); }
+    .panels { margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); min-height: 0; }
+    dl { font-size: 1.0625rem; }
+  }
+</style>

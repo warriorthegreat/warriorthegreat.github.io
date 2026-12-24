@@ -1,15 +1,13 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Inlay from '../components/Inlay.astro';
-import Isrc from '../components/Isrc.astro';
+import Questions from '../components/Questions.astro';
+import IsrcMap from '../components/IsrcMap.astro';
 import Fee from '../components/Fee.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import { getArticles } from '../data/content';
-import white from '../assets/marble-white.webp';
 import rolling from '../assets/quant-rolling.png';
 import alvin from '../assets/alvin.jpg';
-const slab = await getImage({ src: white, width: 2400, format: 'webp' });
 const articles = (await getArticles()).slice(0, 3);
 const path = [
   ['2018 – 2023', '讀歷史', '臺灣大學歷史學系學士。'],
@@ -18,20 +16,25 @@ const path = [
   ['2025 – 2026', '處理研究資料', '擔任研究助理，以 Python 和 Selenium 蒐集與清理資料，用 Neo4j 呈現關聯。'],
 ];
 ---
-<Base over>
-  <section class="hero" style={`--slab:url(${slab.src})`}>
-    <div class="words">
-      <h1>資料蒐集、<br />建模與視覺化</h1>
-      <p>我是張焜傑，臺大圖書資訊學研究所碩士生，正在撰寫論文，準備成為資料分析師。</p>
-      <div class="actions"><a class="button" href="#work">看我的作品</a></div>
-    </div>
-    <Inlay />
+<Base plain>
+  <section class="hero">
+    <h1>從蒐集、整理到視覺化，<br />我用資料回答問題。</h1>
+    <p class="intro">我是張焜傑，臺大圖書資訊學研究所碩士生，歷史系畢業，準備成為資料分析師。</p>
+    <Questions />
   </section>
 
-  <section class="band" id="work">
-    <h2>ISRC 是錄音的身分碼</h2>
-    <p class="lead">我在 SNA Lab 搜集 ISRC 歌曲資料、規劃 ER model，並存進 Neo4j 圖形資料庫。點選這組示範代碼，看每一段記錄了什麼。</p>
-    <div class="space"><Isrc /></div>
+  <section class="band research" id="work">
+    <div>
+      <h2>把 ISRC 歌曲資料，建成可以查詢的關聯</h2>
+      <p class="lead">這是我在臺大 SNA Lab 參與的研究工作。</p>
+      <dl>
+        <dt>資料</dt><dd>已完成 ISRC 歌曲資料的蒐集</dd>
+        <dt>建模</dt><dd>規劃 ER model，定義資料之間的關係</dd>
+        <dt>儲存</dt><dd>存進 Neo4j 圖形資料庫</dd>
+        <dt>現況</dt><dd>我目前正在撰寫碩士論文</dd>
+      </dl>
+    </div>
+    <IsrcMap />
   </section>
 
   <section class="quant stone">
@@ -75,10 +78,12 @@ const path = [
   </section>}
 </Base>
 <style>
-  .hero { position: relative; min-height: min(100svh, 1000px); display: flex; align-items: center; overflow: hidden; padding: 110px var(--edge) 70px; background: linear-gradient(90deg, rgb(247 248 246 / .93) 12%, rgb(247 248 246 / .55) 42%, transparent 66%), var(--slab) center / cover; }
-  .words { position: relative; z-index: 2; width: min(40vw, 34rem); }
-  .words p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); margin-top: 24px; max-width: 24em; }
-  .hero :global(.inlay) { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: min(58vw, 1000px); max-width: none; overflow: visible; }
+  .hero { background: var(--stone); padding: clamp(16px, 1.8vw, 28px) var(--edge) clamp(56px, 6vw, 88px); }
+  h1 { font-size: clamp(1.875rem, 4.3vw, 4rem); }
+  .intro { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); margin: 16px 0 clamp(24px, 2.4vw, 36px); }
+  .research { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px clamp(48px, 8vw, 140px); align-items: center; }
+  dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 12px 16px; margin-top: 32px; }
+  dt { color: var(--soft); }
   .space { margin-top: clamp(36px, 5vw, 72px); }
   .more { margin-top: 28px; }
 
@@ -102,10 +107,7 @@ const path = [
   li p { color: var(--soft); max-width: 28em; }
 
   @media (max-width: 860px) {
-    .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: 116px var(--edge) 0; background: linear-gradient(rgb(247 248 246 / .9) 25%, rgb(247 248 246 / .4) 55%, transparent 75%), var(--slab) 70% center / cover; }
-    .words { width: auto; }
-    .hero :global(.inlay) { position: static; translate: none; width: 100%; margin-top: 20px; }
-    .quant, .fx, .story { grid-template-columns: minmax(0, 1fr); }
+    .research, .quant, .fx, .story { grid-template-columns: minmax(0, 1fr); }
     figure img { border-width: 10px; }
     .story > img { aspect-ratio: 1; }
     .story > div { padding: 64px var(--edge); }

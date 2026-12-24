@@ -8,7 +8,7 @@ const parts = [
 ---
 <div class="isrc">
   <div class="code" role="group" aria-label="ISRC 示範代碼，選擇一段查看說明">
-    {parts.map(([code, name], i) => <button type="button" id={`isrc-${i}`} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`${name} ${code}`}>{code}</button>)}
+    {parts.map(([code, name], i) => <button type="button" id={`isrc-${i}`} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`${name} ${code}`}>{code}<small>{name}</small></button>)}
   </div>
   <div class="notes" aria-live="polite">
     {parts.map(([, name, text], i) => <p hidden={i !== 1}><strong>{name}</strong>{text}</p>)}
@@ -23,10 +23,13 @@ const parts = [
   });
 </script>
 <style>
-  .code { display: flex; gap: clamp(4px, 1.2vw, 20px); margin-left: -.04em; }
-  button { font: inherit; font-size: clamp(2.1rem, 11.2vw, 11.5rem); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding: 0 .04em .06em; border: 0; background: none; color: #a9b4ae; cursor: pointer; border-bottom: clamp(3px, .5vw, 7px) solid transparent; transition: color .2s; }
+  .isrc { container-type: inline-size; }
+  .code { display: flex; gap: 1.6cqi; margin-left: -.04em; }
+  button { font: inherit; font-size: clamp(2rem, 13.4cqi, 8rem); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding: 0 .04em .06em; border: 0; background: none; color: #8494a9; cursor: pointer; border-bottom: clamp(3px, .5vw, 7px) solid transparent; transition: color .2s; }
+  small { display: block; font-size: clamp(.875rem, 2.4cqi, 1.125rem); font-weight: 400; letter-spacing: 0; line-height: 1.6; padding-bottom: 6px; color: var(--soft); }
+  button[aria-pressed='true'] small { color: var(--ink); font-weight: 500; }
   button:hover { color: var(--soft); }
-  button[aria-pressed='true'] { color: var(--verde); border-color: #b48d4c; }
-  .notes { margin-top: 26px; min-height: 5.6em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
-  .notes strong { display: block; font-weight: 500; color: var(--brass); }
+  button[aria-pressed='true'] { color: var(--ink); border-color: var(--mark); }
+  .notes { margin-top: 26px; min-height: 5.2em; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); }
+  .notes strong { display: block; font-weight: 500; color: var(--ink); }
 </style>

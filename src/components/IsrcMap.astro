@@ -1,0 +1,11 @@
+---
+const nodes: [number, number, number, string][] = [[95, 200, 62, '歌曲'], [285, 200, 62, 'ISRC'], [510, 50, 44, '國碼'], [510, 150, 44, '登錄者'], [510, 250, 44, '年份'], [510, 350, 44, '編號']];
+---
+<svg viewBox="0 0 580 400" role="img" aria-label="歌曲連到 ISRC 代碼，代碼再分成國碼、登錄者、年份與編號">
+  {nodes.slice(1).map(([x, y], i) => <path d={i ? `M285 200 C390 200 400 ${y} ${x} ${y}` : 'M95 200H285'} fill="none" stroke="#8fa0b7" stroke-width="2" />)}
+  {nodes.map(([x, y, r, label], i) => <g>
+    <circle cx={x} cy={y} r={r} fill={i === 1 ? 'var(--mark)' : i ? '#fff' : 'var(--ink)'} stroke={i > 1 ? 'var(--ink)' : 'none'} stroke-width="2" />
+    <text x={x} y={y} dominant-baseline="central" text-anchor="middle" font-size={i > 1 ? 21 : 27} font-weight="500" fill={i > 1 ? 'var(--ink)' : '#fff'}>{label}</text>
+  </g>)}
+</svg>
+<style>svg { width: 100%; } text { font-family: inherit; }</style>
