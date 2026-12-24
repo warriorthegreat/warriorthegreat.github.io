@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import { getProjects } from '../../data/content';
+export async function getStaticPaths() {
+  return (await getProjects()).map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { title, summary, role, tags, art, link, linkText, repo } = project.data;
+const { Content } = await render(project);
+---
+<Base title={title} description={summary}>
+  <div class="page-head">
+    <div class="wrap split">
+      <div>
+        <a href="/projects/">所有專案</a>
+        <h1>{title}</h1>
+        <p class="lead">{summary}</p>
+        {(link || repo) && <div class="actions">
+          {link && <a class="button" href={link}>{linkText}</a>}
+          {repo && <a class="button plain" href={repo}>查看程式碼</a>}
+        </div>}
+      </div>
+      <div class="pic"><Art kind={art} /></div>
+    </div>
+  </div>
+  <div class="band"><div class="wrap cols">
+    <article class="prose"><Content /></article>
+    <aside><h3>我的角色</h3><p>{role}</p><h3>技術與主題</h3><ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul></aside>
+  </div></div>
+</Base>
+<style>
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px 56px; align-items: center; }
+  h1 { margin-top: 10px; }
+  .pic { border-radius: 10px; overflow: hidden; }
+  .cols { display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  .cols article { flex: 1 1 420px; }
+  aside { flex: 0 1 260px; }
+  aside h3 { font-size: 1.0625rem; }
+  aside p { color: var(--muted); margin-bottom: 20px; }
+</style>

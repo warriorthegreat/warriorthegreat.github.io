@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../data/content';
+const articles = await getArticles();
+const cats = [...new Set(articles.map((a) => a.data.category))];
+---
+<Base title="文章" description="張焜傑的文章：圖書資訊學研究、資料與工具、教學紀錄。">
+  <div class="page-head"><div class="wrap"><h1>文章</h1><p class="lead">研究、資料與工具，以及教學上的紀錄。</p></div></div>
+  <section class="band"><div class="wrap">
+    {articles.length === 0 ? <p>第一篇文章正在準備中。</p> : <Fragment>
+      <div class="filters" role="group" aria-label="依分類篩選" hidden>
+        {['全部', ...cats].map((c, i) => <button type="button" data-filter={i ? c : ''} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <ul class="grid" id="list">{articles.map((a) => <ArticleCard article={a} />)}</ul>
+    </Fragment>}
+  </div></section>
+</Base>
+<script>
+  const group = document.querySelector<HTMLElement>('.filters');
+  if (group) {
+    group.hidden = false;
+    const buttons = [...group.querySelectorAll('button')];
+    group.addEventListener('click', (e) => {
+      const picked = (e.target as HTMLElement).closest('button');
+      if (!picked) return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === picked)));
+      document.querySelectorAll<HTMLElement>('#list > li').forEach((li) => {
+        li.hidden = !!picked.dataset.filter && li.dataset.category !== picked.dataset.filter;
+      });
+    });
+  }
+</script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filters[hidden] { display: none; }
+  button { font: inherit; min-height: 44px; padding: 4px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  button[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 650; }
+</style>

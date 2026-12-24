@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles, getProjects } from '../data/content';
+const projects = (await getProjects()).slice(0, 3);
+const articles = (await getArticles()).slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap inner">
+      <div class="text">
+        <h1>把零散的資料，<br />整理成看得懂的知識。</h1>
+        <p>我是張焜傑（Alvin），目前就讀國立臺灣大學圖書資訊學研究所。我有歷史學背景與中等教師證，現在做研究資料蒐集、資訊視覺化，也自己開發資料工具。</p>
+        <div class="actions">
+          <a class="button light" href="/projects/">看我的專案</a>
+          <a class="button line" href="/about/">認識我</a>
+        </div>
+      </div>
+      <img src="/image.jpeg" alt="張焜傑的照片" width="400" height="400" />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>精選專案</h2><a href="/projects/">查看全部專案</a></div>
+      <ul class="grid">{projects.map((p) => <ProjectCard project={p} />)}</ul>
+    </div>
+  </section>
+
+  {articles.length > 0 && (
+    <section class="band soft">
+      <div class="wrap">
+        <div class="head"><h2>最新文章</h2><a href="/articles/">查看全部文章</a></div>
+        <ul class="grid">{articles.map((a) => <ArticleCard article={a} />)}</ul>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .hero { background: var(--blue); color: #fff; overflow: hidden; }
+  .inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
+  .text { padding-block: clamp(48px, 8vw, 104px); align-self: center; }
+  .text p { margin-top: 20px; font-size: 1.125rem; max-width: 34em; }
+  .hero img { width: 100%; height: auto; border: 12px solid #fff; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 28px 0 0 var(--yellow); }
+  .light { background: #fff; border-color: #fff; color: var(--blue-deep); }
+  .light:hover { background: var(--sky); border-color: var(--sky); }
+  .line { background: transparent; border-color: #fff; }
+  @media (max-width: 720px) {
+    .inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .text { padding-bottom: 32px; }
+    .hero img { max-width: 260px; }
+  }
+</style>

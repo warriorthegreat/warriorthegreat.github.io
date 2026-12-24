@@ -39,9 +39,9 @@
       "role": "Full-time Research Assistant — Dept. of LIS, NTU",
       "period": "Aug 2025 – Present",
       "items": [
-        "資料爬取規劃與自動化： ，規劃研究資料處理流程，透過AI與Python Selenium 進行資料自動爬取與清理。",
+        "資料爬取規劃與自動化： 規劃研究資料處理流程，透過AI與Python Selenium 進行資料自動爬取與清理。",
         "研究資料視覺化：透過Neo4j視覺化研究資料，確保大規模數據採集之準確性與穩定性。",
-        "交辦事項：，e.g. 硬體購買、設置管理.."
+        "交辦事項： 硬體購買、設置管理等"
       ]
     },
     {
@@ -74,6 +74,8 @@
     }
   ],
   "contact": {
-    "email": "r12126022@ntu.edu.tw"
+    "email": "r12126022@ntu.edu.tw",
+    "github": "https://github.com/warriorthegreat",
+    "linkedin": "https://www.linkedin.com/in/kun-jie-zhang-376902284/"
   }
 }

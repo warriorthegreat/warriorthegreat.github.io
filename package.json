@@ -1,0 +1,16 @@
+{
+  "name": "alvin-personal-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
+  },
+  "devDependencies": {
+    "node": "22.24.0"
+  },
+  "dependencies": {
+    "astro": "7.5.3"
+  }
+}

@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import { currencies, codes } from '../../data/exchange';
+---
+<Base title="匯率優化計算機" description="比較直接兌換與轉換路徑，找出最划算的換匯方式。">
+  <div class="page-head"><div class="wrap"><a href="/projects/exchange-calculator/">關於這個專案</a><h1>匯率優化計算機</h1><p class="lead">比較直接兌換與經由其他貨幣轉換，看哪一種換得最多。</p></div></div>
+  <div class="band"><div class="wrap tool">
+    <form id="form">
+      <label for="amount">持有金額</label>
+      <input id="amount" type="number" min="0" step="any" value="1000" inputmode="decimal" />
+      <div class="pair">
+        <div><label for="from">持有貨幣</label><select id="from">{codes.map((c) => <option value={c} selected={c === 'USD'}>{currencies[c]} {c}</option>)}</select></div>
+        <div><label for="to">目標貨幣</label><select id="to">{codes.map((c) => <option value={c} selected={c === 'JPY'}>{currencies[c]} {c}</option>)}</select></div>
+      </div>
+      <label for="fee">每次兌換手續費：<output id="feeOut" for="fee">0%</output></label>
+      <input id="fee" type="range" min="0" max="3" step="0.1" value="0" />
+      <div class="rates-head"><h2>匯率</h2><button id="refresh" class="button plain" type="button">更新匯率</button></div>
+      <p id="status" role="status">正在取得參考匯率</p>
+      <div id="rates"></div>
+      <p class="note">可以改成銀行提供的匯率，模擬實際匯差。</p>
+    </form>
+    <div aria-live="polite">
+      <div class="best"><p>最佳路徑</p><h2 id="bestPath"></h2><p id="bestResult" class="big"></p><p id="bestDiff"></p></div>
+      <h2>所有路徑</h2>
+      <ol id="routes"></ol>
+      <p class="note">自動取得的是 ExchangeRate-API 的參考匯率，各貨幣之間的比例一致，所以路徑結果通常幾乎相同。填入銀行的實際匯率後，比較才有意義。</p>
+    </div>
+  </div></div>
+</Base>
+<script>
+  import { codes, currencies, fallback, getRoutes, pairKey, type Code, type Rates } from '../../data/exchange';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const amount = $<HTMLInputElement>('amount'), fee = $<HTMLInputElement>('fee');
+  const from = $<HTMLSelectElement>('from'), to = $<HTMLSelectElement>('to');
+  const refresh = $<HTMLButtonElement>('refresh');
+  let rates: Rates = { ...fallback };
+  let last: [string, string] = [from.value, to.value];
+  const money = (n: number) => n.toLocaleString('zh-TW', { maximumFractionDigits: 2 });
+  const el = (tag: string, text: string, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+
+  function drawRates() {
+    const a = from.value as Code, b = to.value as Code;
+    const mids = codes.filter((c) => c !== a && c !== b);
+    const keys = [pairKey(a, b), ...mids.flatMap((m) => [pairKey(a, m), pairKey(m, b)])];
+    $('rates').replaceChildren(...keys.map((key) => {
+      const [x, y] = key.split('-');
+      const row = el('div', '', 'rate');
+      const label = el('label', `1 ${x} 可換 ${y}`) as HTMLLabelElement;
+      const input = document.createElement('input');
+      Object.assign(input, { type: 'number', min: '0', step: 'any', id: `rate-${key}`, value: String(rates[key]) });
+      label.htmlFor = input.id;
+      input.addEventListener('input', () => { rates[key] = Math.max(0, input.valueAsNumber || 0); draw(); });
+      row.append(label, input);
+      return row;
+    }));
+  }
+
+  function draw() {
+    const a = from.value as Code, b = to.value as Code, f = fee.valueAsNumber;
+    const value = Math.max(0, amount.valueAsNumber || 0);
+    const list = getRoutes(rates, value, a, b, f);
+    const best = list[0], direct = list.find((r) => r.path.length === 2)!;
+    const diff = best.result - direct.result;
+    const meaningful = direct.result > 0 && diff / direct.result > 0.0001;
+    const shown = meaningful ? best : direct;
+    const names = (path: string[]) => path.map((c) => currencies[c as Code]).join(' → ');
+    $('feeOut').textContent = `${f}%`;
+    $('bestPath').textContent = shown.path.length === 2 ? '直接兌換' : `先換成${currencies[shown.path[1] as Code]}，再換${currencies[b]}`;
+    $('bestResult').textContent = `${money(shown.result)} ${b}`;
+    $('bestDiff').textContent = meaningful ? `比直接兌換多 ${money(diff)} ${b}（${((diff / direct.result) * 100).toFixed(2)}%）` : '其他路徑沒有明顯更划算。';
+    $('routes').replaceChildren(...list.map((r) => {
+      const li = document.createElement('li');
+      li.append(el('span', names(r.path)), el('strong', `${money(r.result)} ${b}`));
+      return li;
+    }));
+  }
+
+  async function load() {
+    refresh.disabled = true;
+    $('status').textContent = '正在取得參考匯率';
+    try {
+      const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+      if (!res.ok) throw new Error(String(res.status));
+      const r = (await res.json()).rates;
+      if (!codes.every((c) => Number.isFinite(r?.[c]) && r[c] > 0)) throw new Error('資料不完整');
+      const next: Rates = {};
+      codes.forEach((x, i) => codes.slice(i + 1).forEach((y) => { next[`${x}-${y}`] = Number((r[y] / r[x]).toPrecision(7)); }));
+      rates = next;
+      $('status').textContent = `已在 ${new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })} 取得參考匯率`;
+    } catch {
+      $('status').textContent = '無法取得最新匯率，目前顯示的是先前的數字，請自行確認。';
+    }
+    refresh.disabled = false;
+    drawRates();
+    draw();
+  }
+
+  for (const s of [from, to]) s.addEventListener('change', () => {
+    if (from.value === to.value) (s === from ? to : from).value = s === from ? last[0] : last[1];
+    last = [from.value, to.value];
+    drawRates();
+    draw();
+  });
+  amount.addEventListener('input', draw);
+  fee.addEventListener('input', draw);
+  refresh.addEventListener('click', load);
+  $('form').addEventListener('submit', (e) => e.preventDefault());
+  drawRates();
+  draw();
+  load();
+</script>
+<style is:global>
+  .tool { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 56px; align-items: start; }
+  .tool label { display: block; font-weight: 650; margin-bottom: 6px; }
+  .tool input, .tool select { width: 100%; min-height: 46px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #8a94a3; border-radius: 6px; padding: 6px 12px; margin-bottom: 20px; }
+  .tool input[type='range'] { padding: 0; border: 0; accent-color: var(--blue); }
+  .tool h2 { font-size: 1.375rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .rates-head { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  #status, .note { color: var(--muted); font-size: .9375rem; margin-block: 10px 16px; }
+  .rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; margin-bottom: 8px; }
+  .rate label, .rate input { margin: 0; font-weight: 400; }
+  .best { background: var(--blue); color: #fff; border-radius: 10px; padding: 28px; margin-bottom: 32px; }
+  .best h2 { font-size: 1.625rem; margin-top: 4px; }
+  .best .big { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  #routes { list-style: none; padding: 0; margin-top: 8px; }
+  #routes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; border-bottom: 1px solid var(--line); padding-block: 14px; }
+</style>

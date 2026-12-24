@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../data/content';
+const projects = await getProjects();
+---
+<Base title="專案" description="張焜傑的專案：投資組合分析、匯率計算、情感分析與家具風格搭配。">
+  <div class="page-head"><div class="wrap"><h1>專案</h1><p class="lead">每個專案都記錄想解決的問題、做法與成果。</p></div></div>
+  <section class="band"><div class="wrap"><ul class="grid two">{projects.map((p) => <ProjectCard project={p} />)}</ul></div></section>
+</Base>
