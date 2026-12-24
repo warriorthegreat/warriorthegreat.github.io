@@ -56,19 +56,19 @@
   "courses": [
     {
       "name": "Python程式設計基礎課程 / Python programming foundation (IM1011-04)",
-      "period": "113-1 , 2024/9-2025/12",
+      "period": "113-1，2024/9 – 2024/12",
       "project": "AI 驅動的文字情感分析應用",
       "desc": "本期末專案旨在利用Python結合AI的應用進行論壇財經版面相關討論的趨勢捕捉，達到為論壇使用者過濾大量資訊、統整重點的目的，透過Python程式模組的撰寫，最終達成針對Reddit論壇Stocks看板熱門文章標題的抓取和進一步正負向關鍵詞的成果。"
     },
     {
       "name": "Web APP開發 / Web Application Programming (IM 5608)",
-      "period": "113-2 , 2025/2, predicted finish at 2025/6",
+      "period": "113-2，2025/2 – 2025/6",
       "project": "",
       "desc": ""
     },
     {
       "name": "量化研究與統計分析 / Quantitative Research and Statistical Analysis (LIS 5045)",
-      "period": "113-2 , 2025/2, predicted finish at 2025/6",
+      "period": "113-2，2025/2 – 2025/6",
       "project": "",
       "desc": ""
     }
