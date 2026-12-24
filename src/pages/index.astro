@@ -16,10 +16,10 @@ const path = [
   ['2025 – 2026', '處理研究資料', '擔任研究助理，以 Python 和 Selenium 蒐集與清理資料，用 Neo4j 呈現關聯。'],
 ];
 ---
-<Base plain>
+<Base>
   <section class="hero">
     <h1>從蒐集、整理到視覺化，<br />我用資料回答問題。</h1>
-    <p class="intro">我是張焜傑，臺大圖書資訊學研究所碩士生，歷史系畢業，準備成為資料分析師。</p>
+    <p class="intro">我是張焜傑，臺大圖書資訊學研究所碩士生，歷史系畢業，目前努力往資料分析師前進。</p>
     <Questions />
   </section>
 
@@ -31,7 +31,6 @@ const path = [
         <dt>資料</dt><dd>已完成 ISRC 歌曲資料的蒐集</dd>
         <dt>建模</dt><dd>規劃 ER model，定義資料之間的關係</dd>
         <dt>儲存</dt><dd>存進 Neo4j 圖形資料庫</dd>
-        <dt>現況</dt><dd>我目前正在撰寫碩士論文</dd>
       </dl>
     </div>
     <IsrcMap />
@@ -45,7 +44,7 @@ const path = [
     </div>
     <figure>
       <Image src={rolling} alt="分析儀的一年期滾動報酬折線圖，比較範例組合與 0050 在 2016 至 2026 年間的表現" width={860} quality={92} loading="eager" />
-      <figcaption>分析儀內建範例的實際畫面，2026 年 12 月 24 日。僅供學習，不是投資建議。</figcaption>
+      <figcaption>分析儀內建範例的實際畫面，2026 年 12 月 24 日。僅供學習，非投資建議。</figcaption>
     </figure>
   </section>
 
@@ -103,7 +102,7 @@ const path = [
   .story > div { padding: var(--gap) var(--edge) var(--gap) clamp(32px, 6vw, 110px); }
   ol { margin-top: 44px; display: grid; gap: 30px; }
   li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 24px; }
-  li > span { color: var(--brass); font-variant-numeric: tabular-nums; line-height: 1.75; }
+  li > span { color: var(--soft); font-variant-numeric: tabular-nums; line-height: 1.75; }
   li p { color: var(--soft); max-width: 28em; }
 
   @media (max-width: 860px) {

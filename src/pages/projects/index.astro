@@ -24,6 +24,7 @@ const projects = await getProjects();
   .solo h2 { font-weight: 300; font-size: clamp(1.875rem, 4.3vw, 4rem); }
   .work > img { width: 100%; border: 18px solid #fff; }
   dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 6px 12px; margin-top: 28px; }
-  dt { color: var(--brass); }
+  dt { color: var(--soft); }
+  .stone.work { padding-top: clamp(8px, 1vw, 16px); }
   @media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .work > img { border-width: 10px; } }
 </style>

@@ -24,4 +24,4 @@ repo: https://github.com/warriorthegreat/quant-portfolio-analyzer
 
 以 Streamlit 製作介面，用 Pandas 與 NumPy 處理時間序列，以 Plotly 繪圖，資料來自 yfinance。
 
-工具久未使用時會進入休眠，開啟後可能需要按下喚醒按鈕並稍候。分析結果僅供學習參考，不是投資建議。
+工具久未使用時會進入休眠，開啟後可能需要按下喚醒按鈕並稍候。分析結果僅供學習參考，非投資建議。

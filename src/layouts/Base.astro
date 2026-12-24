@@ -1,17 +1,14 @@
 ---
 import '@fontsource-variable/noto-sans-tc';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
 import profile from '../data/profile.json';
-import verde from '../assets/marble-verde.webp';
 
-interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean; plain?: boolean }
-const { title, description = '張焜傑（Alvin），臺大圖書資訊學研究所碩士生。資料蒐集、建模與視覺化的作品與文章。', type = 'website', image = '/image.jpeg', noindex = false, plain = false } = Astro.props;
+interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean }
+const { title, description = '張焜傑（Alvin），臺大圖書資訊學研究所碩士生。資料蒐集、建模與視覺化的作品與文章。', type = 'website', image = '/image.jpeg', noindex = false } = Astro.props;
 const fullTitle = title ? `${title}｜張焜傑 Alvin` : '張焜傑 Alvin｜資料蒐集、建模與視覺化';
 const url = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
 const nav = [['/projects/', '作品'], ['/articles/', '文章'], ['/about/', '關於我'], ['#contact', '聯絡']];
-const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -30,7 +27,7 @@ const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta property="og:locale" content="zh_TW" />
   </head>
-  <body class:list={{ plain }}>
+  <body>
     <a class="skip" href="#main">跳到主要內容</a>
     <header>
       <a class="name" href="/">張焜傑</a>
@@ -39,7 +36,7 @@ const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer id="contact" style={plain ? undefined : `background-image:linear-gradient(90deg,rgb(20 45 38 / .82),rgb(20 45 38 / .35) 60%,transparent),url(${slab.src})`}>
+    <footer id="contact">
       <h2>想聊研究、資料<br />或工作機會，請寫信給我。</h2>
       <a class="mail" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
       <div class="end">
@@ -50,16 +47,17 @@ const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
   </body>
 </html>
 <style>
-  header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px var(--edge); }
+  header { background: var(--stone); display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px var(--edge); }
   .name { font-size: 1.25rem; font-weight: 600; text-decoration: none; padding-block: 8px; white-space: nowrap; }
   nav { display: flex; gap: clamp(14px, 3vw, 40px); }
   nav a { text-decoration: none; padding-block: 10px; white-space: nowrap; }
-  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
-  footer { background: var(--verde) center / cover; color: #fff; padding: clamp(72px, 10vw, 150px) var(--edge) 28px; }
-  .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.25rem, 2.4vw, 2rem); color: var(--brass-light); overflow-wrap: anywhere; }
+  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+  footer { background: var(--ink); color: #fff; padding: clamp(72px, 10vw, 150px) var(--edge) 28px; }
+  .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.25rem, 2.4vw, 2rem); color: #fff; overflow-wrap: anywhere; }
+  footer a { text-decoration-color: #8fa6c8; }
   footer a:hover { color: #fff; }
   .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: clamp(64px, 9vw, 130px); }
   .end a + a { margin-left: 28px; }
   .end a { display: inline-block; padding-block: 8px; }
-  footer :focus-visible { outline-color: var(--brass-light); }
+  footer :focus-visible { outline-color: #fff; }
 </style>

@@ -32,10 +32,10 @@ const cats = [...new Set(articles.map((a) => a.data.category))];
   }
 </script>
 <style>
-  section { padding: 0 var(--edge) var(--gap); min-height: 46vh; }
+  section { padding: clamp(28px, 3.5vw, 52px) var(--edge) var(--gap); min-height: 46vh; }
   .filters { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 24px; }
   .filters[hidden] { display: none; }
   button { font: inherit; min-height: 44px; padding: 4px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); cursor: pointer; }
   button:hover { color: var(--ink); }
-  button[aria-pressed='true'] { color: var(--ink); font-weight: 500; border-color: #b48d4c; }
+  button[aria-pressed='true'] { color: var(--ink); font-weight: 500; border-color: var(--ink); }
 </style>

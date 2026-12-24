@@ -110,18 +110,18 @@ import { currencies, codes } from '../../data/exchange';
   load();
 </script>
 <style is:global>
-  .tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(40px, 7vw, 120px); align-items: start; padding: 0 var(--edge) var(--gap); }
+  .tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(40px, 7vw, 120px); align-items: start; padding: clamp(40px, 5vw, 72px) var(--edge) var(--gap); }
   .tool label { display: block; margin-bottom: 6px; }
-  .tool input, .tool select { width: 100%; min-height: 50px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #7d8983; border-radius: 0; padding: 6px 14px; margin-bottom: 24px; }
-  .tool input[type='range'] { padding: 0; border: 0; accent-color: var(--verde); }
+  .tool input, .tool select { width: 100%; min-height: 50px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #7f8da3; border-radius: 0; padding: 6px 14px; margin-bottom: 24px; }
+  .tool input[type='range'] { padding: 0; border: 0; accent-color: var(--ink); }
   .tool h2 { font-size: 1.5rem; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .rates-head { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-  .refresh { font: inherit; min-height: 44px; border: 0; background: none; color: var(--ink); padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .32em; }
+  .refresh { font: inherit; min-height: 44px; border: 0; background: none; color: var(--ink); padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--link); text-underline-offset: .32em; }
   #status, .note { color: var(--soft); font-size: .9375rem; margin-block: 8px 18px; }
   .rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; margin-bottom: 8px; }
   .rate label, .rate input { margin: 0; }
-  .best { background: var(--verde); color: #fff; padding: clamp(28px, 4vw, 56px); margin-bottom: 44px; }
+  .best { background: var(--ink); color: #fff; padding: clamp(28px, 4vw, 56px); margin-bottom: 44px; }
   .best .big { font-size: clamp(2rem, 5.4vw, 4.5rem); font-weight: 300; line-height: 1.3; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   #routes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 14px; }
   #routes strong { font-weight: 500; font-variant-numeric: tabular-nums; }
