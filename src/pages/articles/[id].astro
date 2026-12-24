@@ -7,28 +7,20 @@ export async function getStaticPaths() {
   return (await getArticles()).map((article) => ({ params: { id: article.id }, props: { article } }));
 }
 const { article } = Astro.props;
-const { title, summary, date, category, tags, draft, cover } = article.data;
+const { title, summary, date, category, draft, cover } = article.data;
 const { Content } = await render(article);
 ---
 <Base title={title} description={summary} type="article" image={cover?.src}>
-  <div class="page-head"><div class="wrap narrow">
-    <a href="/articles/">所有文章</a>
+  <article>
     <h1>{title}</h1>
-    <div class="meta">
-      <span class="cat">{category}</span>
-      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-      {draft && <span class="draft">草稿，只在本機預覽顯示</span>}
-    </div>
-  </div></div>
-  <article class="band"><div class="wrap narrow">
-    {cover && <Image class="cover" src={cover} alt="" width={1200} />}
-    <div class="prose"><Content /></div>
-    <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
-  </div></article>
+    <p class="meta"><span>{category}</span><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{draft && <span class="draft">草稿，只在本機預覽顯示</span>}</p>
+    {cover && <Image src={cover} alt="" width={1200} />}
+    <div class="prose"><Content /><p><a href="/articles/">看所有文章</a></p></div>
+  </article>
 </Base>
 <style>
-  .narrow { max-width: 42rem; }
-  h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 10px 0 16px; }
-  .cover { width: 100%; height: auto; border-radius: 8px; margin-bottom: 32px; }
-  .tags { margin-top: 40px; }
+  article { max-width: calc(40rem + 2 * var(--edge)); margin-inline: auto; padding: clamp(56px, 8vw, 120px) var(--edge) var(--gap); }
+  h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--soft); margin: 20px 0 clamp(40px, 5vw, 64px); }
+  img { width: 100%; margin-bottom: 44px; }
 </style>

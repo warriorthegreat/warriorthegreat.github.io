@@ -1,7 +1,7 @@
 ---
 title: 投資組合分析儀
 summary: 用滾動報酬與風險指標，檢視資產配置在不同市場週期下的表現。
-role: 獨立開發
+role: 獨立開發，使用 AI 協作
 order: 1
 tags: [Python, Streamlit, yfinance]
 art: chart

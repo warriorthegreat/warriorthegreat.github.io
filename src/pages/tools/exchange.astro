@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { currencies, codes } from '../../data/exchange';
 ---
 <Base title="匯率優化計算機" description="比較直接兌換與轉換路徑，找出最划算的換匯方式。">
-  <div class="page-head"><div class="wrap"><a href="/projects/exchange-calculator/">關於這個專案</a><h1>匯率優化計算機</h1><p class="lead">比較直接兌換與經由其他貨幣轉換，看哪一種換得最多。</p></div></div>
-  <div class="band"><div class="wrap tool">
+  <div class="head"><h1>匯率優化計算機</h1><p class="lead">比較直接兌換與經由其他貨幣轉換，看哪一種換得最多。<a href="/projects/exchange-calculator/">了解做法</a></p></div>
+  <div class="tool">
     <form id="form">
       <label for="amount">持有金額</label>
       <input id="amount" type="number" min="0" step="any" value="1000" inputmode="decimal" />
@@ -14,7 +14,7 @@ import { currencies, codes } from '../../data/exchange';
       </div>
       <label for="fee">每次兌換手續費：<output id="feeOut" for="fee">0%</output></label>
       <input id="fee" type="range" min="0" max="3" step="0.1" value="0" />
-      <div class="rates-head"><h2>匯率</h2><button id="refresh" class="button plain" type="button">更新匯率</button></div>
+      <div class="rates-head"><h2>匯率</h2><button id="refresh" class="refresh" type="button">更新匯率</button></div>
       <p id="status" role="status">正在取得參考匯率</p>
       <div id="rates"></div>
       <p class="note">可以改成銀行提供的匯率，模擬實際匯差。</p>
@@ -25,7 +25,7 @@ import { currencies, codes } from '../../data/exchange';
       <ol id="routes"></ol>
       <p class="note">自動取得的是 ExchangeRate-API 的參考匯率，各貨幣之間的比例一致，所以路徑結果通常幾乎相同。填入銀行的實際匯率後，比較才有意義。</p>
     </div>
-  </div></div>
+  </div>
 </Base>
 <script>
   import { codes, currencies, fallback, getRoutes, pairKey, type Code, type Rates } from '../../data/exchange';
@@ -110,19 +110,20 @@ import { currencies, codes } from '../../data/exchange';
   load();
 </script>
 <style is:global>
-  .tool { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 56px; align-items: start; }
-  .tool label { display: block; font-weight: 650; margin-bottom: 6px; }
-  .tool input, .tool select { width: 100%; min-height: 46px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #8a94a3; border-radius: 6px; padding: 6px 12px; margin-bottom: 20px; }
-  .tool input[type='range'] { padding: 0; border: 0; accent-color: var(--blue); }
-  .tool h2 { font-size: 1.375rem; }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .rates-head { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-  #status, .note { color: var(--muted); font-size: .9375rem; margin-block: 10px 16px; }
+  .tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(40px, 7vw, 120px); align-items: start; padding: 0 var(--edge) var(--gap); }
+  .tool label { display: block; margin-bottom: 6px; }
+  .tool input, .tool select { width: 100%; min-height: 50px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #7d8983; border-radius: 0; padding: 6px 14px; margin-bottom: 24px; }
+  .tool input[type='range'] { padding: 0; border: 0; accent-color: var(--verde); }
+  .tool h2 { font-size: 1.5rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .rates-head { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .refresh { font: inherit; min-height: 44px; border: 0; background: none; color: var(--ink); padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: .32em; }
+  #status, .note { color: var(--soft); font-size: .9375rem; margin-block: 8px 18px; }
   .rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; margin-bottom: 8px; }
-  .rate label, .rate input { margin: 0; font-weight: 400; }
-  .best { background: var(--blue); color: #fff; border-radius: 10px; padding: 28px; margin-bottom: 32px; }
-  .best h2 { font-size: 1.625rem; margin-top: 4px; }
-  .best .big { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
-  #routes { list-style: none; padding: 0; margin-top: 8px; }
-  #routes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; border-bottom: 1px solid var(--line); padding-block: 14px; }
+  .rate label, .rate input { margin: 0; }
+  .best { background: var(--verde); color: #fff; padding: clamp(28px, 4vw, 56px); margin-bottom: 44px; }
+  .best .big { font-size: clamp(2rem, 5.4vw, 4.5rem); font-weight: 300; line-height: 1.3; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  #routes li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 14px; }
+  #routes strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .tool { grid-template-columns: minmax(0, 1fr); } }
 </style>

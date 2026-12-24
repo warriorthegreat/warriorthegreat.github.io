@@ -1,13 +1,17 @@
 ---
+import '@fontsource-variable/noto-sans-tc';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import profile from '../data/profile.json';
+import verde from '../assets/marble-verde.webp';
 
-interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean }
-const { title, description = '張焜傑（Alvin）的個人網站：圖書資訊學研究、資料工具、教學與專案紀錄。', type = 'website', image = '/image.jpeg', noindex = false } = Astro.props;
-const fullTitle = title ? `${title}｜張焜傑 Alvin` : '張焜傑 Alvin｜個人網站';
+interface Props { title?: string; description?: string; type?: string; image?: string; noindex?: boolean; over?: boolean }
+const { title, description = '張焜傑（Alvin），臺大圖書資訊學研究所碩士生。資料蒐集、建模與視覺化的作品與文章。', type = 'website', image = '/image.jpeg', noindex = false, over = false } = Astro.props;
+const fullTitle = title ? `${title}｜張焜傑 Alvin` : '張焜傑 Alvin｜資料蒐集、建模與視覺化';
 const url = new URL(Astro.url.pathname, Astro.site);
-const nav = [['/projects/', '專案'], ['/articles/', '文章'], ['/about/', '關於我'], ['#contact', '聯絡']];
 const path = Astro.url.pathname;
+const nav = [['/projects/', '作品'], ['/articles/', '文章'], ['/about/', '關於我'], ['#contact', '聯絡']];
+const slab = await getImage({ src: verde, width: 2000, format: 'webp' });
 ---
 <!doctype html>
 <html lang="zh-Hant">
@@ -28,45 +32,35 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
-    <header>
-      <div class="wrap bar">
-        <a class="name" href="/">張焜傑 <span>Alvin</span></a>
-        <nav aria-label="主選單">
-          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
-        </nav>
-      </div>
+    <header class:list={{ over }}>
+      <a class="name" href="/">張焜傑</a>
+      <nav aria-label="主選單">
+        {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer id="contact">
-      <div class="wrap foot">
-        <div>
-          <h2>歡迎與我聯絡</h2>
-          <p>研究、資料工具或教學上的交流，都可以寫信給我。</p>
-        </div>
-        <ul>
-          <li><a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a></li>
-          <li><a href={profile.contact.linkedin}>LinkedIn</a></li>
-          <li><a href={profile.contact.github}>GitHub</a></li>
-        </ul>
-        <small>© {new Date().getFullYear()} Alvin Kun Jie Zhang</small>
+    <footer id="contact" style={`background-image:linear-gradient(90deg,rgb(20 45 38 / .82),rgb(20 45 38 / .35) 60%,transparent),url(${slab.src})`}>
+      <h2>想聊研究、資料<br />或工作機會，請寫信給我。</h2>
+      <a class="mail" href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+      <div class="end">
+        <p>© {new Date().getFullYear()} 張焜傑 Alvin Zhang</p>
+        <p><a href={profile.contact.linkedin}>LinkedIn</a><a href={profile.contact.github}>GitHub</a></p>
       </div>
     </footer>
   </body>
 </html>
 <style>
-  header { border-bottom: 1px solid var(--line); background: #fff; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding-block: 8px; }
-  .name { color: var(--ink); font-weight: 800; font-size: 1.125rem; text-decoration: none; padding-block: 8px; }
-  .name span { font-weight: 500; color: var(--muted); }
-  nav { display: flex; gap: clamp(14px, 3vw, 28px); }
-  nav a { color: var(--ink); text-decoration: none; padding-block: 8px; border-bottom: 3px solid transparent; white-space: nowrap; }
-  nav a:hover { color: var(--blue); }
-  nav a[aria-current] { border-color: var(--blue); color: var(--blue); font-weight: 650; }
-  footer { background: var(--ink); color: #fff; padding-block: clamp(44px, 6vw, 72px) 32px; }
-  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 48px; }
-  footer p, footer small { color: #c0c7d2; }
-  footer p { margin-top: 8px; }
-  footer ul { list-style: none; padding: 0; }
-  footer li a { color: #fff; display: inline-block; padding-block: 6px; overflow-wrap: anywhere; }
-  footer small { grid-column: 1 / -1; border-top: 1px solid #3a414d; padding-top: 20px; font-size: .9375rem; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px var(--edge); }
+  header.over { position: absolute; inset: 0 0 auto; z-index: 3; }
+  .name { font-size: 1.25rem; font-weight: 600; text-decoration: none; padding-block: 8px; white-space: nowrap; }
+  nav { display: flex; gap: clamp(14px, 3vw, 40px); }
+  nav a { text-decoration: none; padding-block: 10px; white-space: nowrap; }
+  nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; }
+  footer { background: var(--verde) center / cover; color: #fff; padding: clamp(72px, 10vw, 150px) var(--edge) 28px; }
+  .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.25rem, 2.4vw, 2rem); color: var(--brass-light); overflow-wrap: anywhere; }
+  footer a:hover { color: #fff; }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: clamp(64px, 9vw, 130px); }
+  .end a + a { margin-left: 28px; }
+  .end a { display: inline-block; padding-block: 8px; }
+  footer :focus-visible { outline-color: var(--brass-light); }
 </style>

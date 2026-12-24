@@ -1,0 +1,45 @@
+---
+// 首頁主視覺：黃銅線鑲在大理石上，畫出 ISRC 代碼的組成
+import { getImage } from 'astro:assets';
+import verde from '../assets/marble-verde.webp';
+const stone = await getImage({ src: verde, width: 1100, format: 'webp' });
+const lines = [
+  'M250 660 470 440', 'M470 440V170', 'M470 440 700 210', 'M470 440H790', 'M470 440 680 650',
+  'M250 660-150 1060', 'M470 170V-300', 'M700 210 1300-390', 'M790 440H2000', 'M680 650 1300 1270',
+];
+const nodes: [number, number, number, string, number][] = [
+  [250, 660, 104, '歌曲', 38], [470, 440, 80, 'ISRC', 32], [470, 170, 54, '國碼', 23],
+  [700, 210, 60, '登錄者', 22], [790, 440, 54, '年份', 23], [680, 650, 54, '編號', 23],
+];
+---
+<svg class="inlay" viewBox="0 0 900 900" role="img" aria-label="歌曲連到 ISRC 代碼，代碼再連到國碼、登錄者、年份與編號">
+  <defs>
+    <linearGradient id="brass" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="150" spreadMethod="reflect">
+      <stop stop-color="#8b6733" /><stop offset=".3" stop-color="#c9a566" /><stop offset=".48" stop-color="#f3e2b8" /><stop offset=".62" stop-color="#bd9654" /><stop offset="1" stop-color="#94703a" />
+    </linearGradient>
+    {nodes.map(([x, y, r], i) => <clipPath id={`n${i}`}><circle cx={x} cy={y} r={r} /></clipPath>)}
+  </defs>
+  <g fill="none">
+    {lines.map((d) => <g class="line">
+      <path d={d} pathLength="1" stroke="#3a2f1c" stroke-opacity=".45" stroke-width="11" transform="translate(-.8 -1)" />
+      <path d={d} pathLength="1" stroke="#fff" stroke-width="10" transform="translate(1 1.4)" />
+      <path d={d} pathLength="1" stroke="url(#brass)" stroke-width="8.500" />
+    </g>)}
+  </g>
+  {nodes.map(([x, y, r, label, size], i) => <g class="node" style={`--i:${i}`}>
+    <circle cx={x + 1.5} cy={y + 2} r={r + 10} fill="#fff" />
+    <circle cx={x - 1} cy={y - 1.2} r={r + 9.500} fill="#3a2f1c" fill-opacity=".5" />
+    <circle cx={x} cy={y} r={r + 8.500} fill="url(#brass)" />
+    <circle cx={x} cy={y} r={r + 1.500} fill="#2b2415" />
+    <image href={stone.src} x={x - r - i * 70} y={y - r - i * 38} width="720" height="450" clip-path={`url(#n${i})`} />
+    <text x={x} y={y} class={r > 70 ? 'big' : 'small'} dominant-baseline="central" text-anchor="middle" font-size={size} font-weight="500" fill="#fff">{label}</text>
+  </g>)}
+</svg>
+<style>
+  text { font-family: inherit; paint-order: stroke; stroke: #1b3b33; stroke-width: 5px; stroke-opacity: .55; }
+  .line path { stroke-dasharray: 1; animation: draw 1.5s cubic-bezier(.6, 0, .2, 1) backwards; }
+  .node { animation: set .5s ease-out calc(.25s + var(--i) * .13s) backwards; }
+  @media (max-width: 860px) { .inlay { clip-path: inset(0 -100vw -100vw -100vw); } .small { font-size: 35px; } .big { font-size: 46px; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes set { from { opacity: 0; } }
+</style>

@@ -1,0 +1,20 @@
+---
+import { formatDate } from '../data/content';
+const { article } = Astro.props;
+const { title, summary, date, category, draft } = article.data;
+---
+<li data-category={category}>
+  <a href={`/articles/${article.id}/`}>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <div><span>{category}</span><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>{draft && <span class="draft">草稿</span>}</div>
+  </a>
+</li>
+<style>
+  a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, .8fr); gap: 8px 48px; padding-block: 26px; text-decoration: none; align-items: baseline; }
+  a:hover { color: inherit; }
+  a:hover h3 { color: var(--brass); }
+  p, div { color: var(--soft); font-size: 1rem; }
+  div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  @media (max-width: 860px) { a { grid-template-columns: minmax(0, 1fr); padding-block: 20px; } }
+</style>

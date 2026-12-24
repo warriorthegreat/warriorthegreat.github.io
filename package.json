@@ -11,6 +11,7 @@
     "node": "22.24.0"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-tc": "5.3.2",
     "astro": "7.5.3"
   }
 }

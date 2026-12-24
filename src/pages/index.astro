@@ -1,54 +1,114 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import { getArticles, getProjects } from '../data/content';
-const projects = (await getProjects()).slice(0, 3);
+import Inlay from '../components/Inlay.astro';
+import Isrc from '../components/Isrc.astro';
+import Fee from '../components/Fee.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import { getArticles } from '../data/content';
+import white from '../assets/marble-white.webp';
+import rolling from '../assets/quant-rolling.png';
+import alvin from '../assets/alvin.jpg';
+const slab = await getImage({ src: white, width: 2400, format: 'webp' });
 const articles = (await getArticles()).slice(0, 3);
+const path = [
+  ['2018 – 2023', '讀歷史', '臺灣大學歷史學系學士。'],
+  ['2023 – 2024', '教歷史', '在福和國中實習半年，取得中等教師證。'],
+  ['2024 – 現在', '讀圖書資訊學', '臺灣大學碩士班，目前正在撰寫論文。'],
+  ['2025 – 2026', '處理研究資料', '擔任研究助理，以 Python 和 Selenium 蒐集與清理資料，用 Neo4j 呈現關聯。'],
+];
 ---
-<Base>
-  <section class="hero">
-    <div class="wrap inner">
-      <div class="text">
-        <h1>把零散的資料，<br />整理成看得懂的知識。</h1>
-        <p>我是張焜傑（Alvin），就讀國立臺灣大學圖書資訊學研究所，目前正在撰寫論文。我有歷史學背景與中等教師證，做過研究資料蒐集與資訊視覺化，也自己開發資料工具。</p>
-        <div class="actions">
-          <a class="button light" href="/projects/">看我的專案</a>
-          <a class="button line" href="/about/">認識我</a>
-        </div>
-      </div>
-      <img src="/image.jpeg" alt="張焜傑的照片" width="400" height="400" />
+<Base over>
+  <section class="hero" style={`--slab:url(${slab.src})`}>
+    <div class="words">
+      <h1>資料蒐集、<br />建模與視覺化</h1>
+      <p>我是張焜傑，臺大圖書資訊學研究所碩士生，正在撰寫論文，準備成為資料分析師。</p>
+      <div class="actions"><a class="button" href="#work">看我的作品</a></div>
+    </div>
+    <Inlay />
+  </section>
+
+  <section class="band" id="work">
+    <h2>ISRC 是錄音的身分碼</h2>
+    <p class="lead">我在 SNA Lab 搜集 ISRC 歌曲資料、規劃 ER model，並存進 Neo4j 圖形資料庫。點選這組示範代碼，看每一段記錄了什麼。</p>
+    <div class="space"><Isrc /></div>
+  </section>
+
+  <section class="quant stone">
+    <div class="quant-text">
+      <h2>換個進場時間，結果還一樣嗎？</h2>
+      <p class="lead">投資組合分析儀會計算過去每一天進場、持有一年、三年或五年的報酬，不只看單一起點。</p>
+      <div class="actions"><a class="button" href="https://alvin-quant-portfolio.streamlit.app/">開啟分析儀</a><a href="/projects/quant-portfolio-analyzer/">了解做法</a></div>
+    </div>
+    <figure>
+      <Image src={rolling} alt="分析儀的一年期滾動報酬折線圖，比較範例組合與 0050 在 2016 至 2026 年間的表現" width={860} quality={92} loading="eager" />
+      <figcaption>分析儀內建範例的實際畫面，2026 年 12 月 24 日。僅供學習，不是投資建議。</figcaption>
+    </figure>
+  </section>
+
+  <section class="band fx">
+    <div>
+      <h2>多換一次匯，<br />多付一次手續費</h2>
+      <p class="lead">匯率優化計算機會比較所有兌換路徑，手續費和銀行匯率都能自己調整。</p>
+      <div class="actions"><a class="button" href="/tools/exchange/">開啟計算機</a><a href="/projects/exchange-calculator/">了解做法</a></div>
+    </div>
+    <Fee />
+  </section>
+
+  <section class="band reddit">
+    <h2><a href="/projects/reddit-sentiment/">用 Python 抓取 Reddit <span>股票看板</span>的<span>熱門標題</span>，<span>整理出</span><span>正向與負向</span>的<span>關鍵詞</span>。</a></h2>
+  </section>
+
+  <section class="story">
+    <Image src={alvin} alt="張焜傑在東京築地場外市場前比出勝利手勢" width={900} />
+    <div>
+      <h2>從史料走到資料</h2>
+      <ol>{path.map(([when, what, text]) => <li><span>{when}</span><div><h3>{what}</h3><p>{text}</p></div></li>)}</ol>
+      <p class="more"><a href="/about/">看完整學經歷</a></p>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>精選專案</h2><a href="/projects/">查看全部專案</a></div>
-      <ul class="grid">{projects.map((p) => <ProjectCard project={p} />)}</ul>
-    </div>
-  </section>
-
-  {articles.length > 0 && (
-    <section class="band soft">
-      <div class="wrap">
-        <div class="head"><h2>最新文章</h2><a href="/articles/">查看全部文章</a></div>
-        <ul class="grid">{articles.map((a) => <ArticleCard article={a} />)}</ul>
-      </div>
-    </section>
-  )}
+  {articles.length > 0 && <section class="band">
+    <h2>最近寫的文章</h2>
+    <ul class="space">{articles.map((a) => <ArticleRow article={a} />)}</ul>
+    <p class="more"><a href="/articles/">看所有文章</a></p>
+  </section>}
 </Base>
 <style>
-  .hero { background: var(--blue); color: #fff; overflow: hidden; }
-  .inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: end; }
-  .text { padding-block: clamp(48px, 8vw, 104px); align-self: center; }
-  .text p { margin-top: 20px; font-size: 1.125rem; max-width: 34em; }
-  .hero img { width: 100%; height: auto; border: 12px solid #fff; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 28px 0 0 var(--yellow); }
-  .light { background: #fff; border-color: #fff; color: var(--blue-deep); }
-  .light:hover { background: var(--sky); border-color: var(--sky); }
-  .line { background: transparent; border-color: #fff; }
-  @media (max-width: 720px) {
-    .inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .text { padding-bottom: 32px; }
-    .hero img { max-width: 260px; }
+  .hero { position: relative; min-height: min(100svh, 1000px); display: flex; align-items: center; overflow: hidden; padding: 110px var(--edge) 70px; background: linear-gradient(90deg, rgb(247 248 246 / .93) 12%, rgb(247 248 246 / .55) 42%, transparent 66%), var(--slab) center / cover; }
+  .words { position: relative; z-index: 2; width: min(40vw, 34rem); }
+  .words p { font-size: clamp(1.0625rem, 1.35vw, 1.25rem); margin-top: 24px; max-width: 24em; }
+  .hero :global(.inlay) { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: min(58vw, 1000px); max-width: none; overflow: visible; }
+  .space { margin-top: clamp(36px, 5vw, 72px); }
+  .more { margin-top: 28px; }
+
+  .quant { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px clamp(40px, 6vw, 100px); align-items: center; padding: var(--gap) var(--edge); }
+  figure { max-width: 900px; }
+  figure img { width: 100%; background: #fff; border: 20px solid #fff; }
+  figcaption { color: var(--soft); font-size: .9375rem; margin-top: 14px; }
+
+  .fx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px clamp(48px, 8vw, 140px); align-items: center; }
+  .reddit { padding-top: 0; }
+  .reddit h2 { font-size: clamp(1.75rem, 4.3vw, 4rem); font-weight: 300; line-height: 1.5; max-width: 19em; }
+  .reddit span { white-space: nowrap; }
+  .reddit a { text-decoration-thickness: 2px; text-underline-offset: .22em; }
+
+  .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--stone); }
+  .story > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .story > div { padding: var(--gap) var(--edge) var(--gap) clamp(32px, 6vw, 110px); }
+  ol { margin-top: 44px; display: grid; gap: 30px; }
+  li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 4px 24px; }
+  li > span { color: var(--brass); font-variant-numeric: tabular-nums; line-height: 1.75; }
+  li p { color: var(--soft); max-width: 28em; }
+
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; align-items: stretch; min-height: 0; padding: 116px var(--edge) 0; background: linear-gradient(rgb(247 248 246 / .9) 25%, rgb(247 248 246 / .4) 55%, transparent 75%), var(--slab) 70% center / cover; }
+    .words { width: auto; }
+    .hero :global(.inlay) { position: static; translate: none; width: 100%; margin-top: 20px; }
+    .quant, .fx, .story { grid-template-columns: minmax(0, 1fr); }
+    figure img { border-width: 10px; }
+    .story > img { aspect-ratio: 1; }
+    .story > div { padding: 64px var(--edge); }
+    li { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
