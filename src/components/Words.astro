@@ -1,0 +1,39 @@
+---
+// Reddit 熱門標題的正負向詞數，兩個時間點對照
+import data from '../data/reddit-words.json';
+interface Props { full?: boolean }
+const { full = false } = Astro.props;
+const examples: Record<string, [string, string]> = {
+  '2024 年 12 月': ['overvalued、drop、sell', 'bullish、surge、opportunity'],
+  '2025 年 3 月': ['tariffs、recession、war', 'good、earnings、high'],
+};
+const max = Math.max(...data.runs.flatMap((r) => [r.positive.length, r.negative.length]));
+const list = (w: (string | number)[][]) => w.map(([t]) => t).join('、');
+---
+<div class="words">
+  <p class="heads"><span>負面詞</span><span>正面詞</span></p>
+  {data.runs.map((r) => <div class="run">
+    <h3>{r.when}</h3>
+    <div class="bars">
+      <div><b>{r.negative.length}</b><i class="neg" style={`width:${(r.negative.length / max) * 72}%`}></i></div>
+      <div><i style={`width:${(r.positive.length / max) * 72}%`}></i><b>{r.positive.length}</b></div>
+    </div>
+    <div class="eg"><p lang="en">{full ? list(r.negative) : examples[r.when][0]}</p><p lang="en">{full ? list(r.positive) : examples[r.when][1]}</p></div>
+  </div>)}
+</div>
+<style>
+  .heads, .bars, .eg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+  .heads { color: var(--soft); font-size: .9375rem; }
+  .heads span:first-child, .eg p:first-child { text-align: right; }
+  .heads span:first-child, .eg p:first-child { padding-right: 8px; }
+  .heads span:last-child, .eg p:last-child { padding-left: 8px; }
+  .run { margin-top: 18px; }
+  h3 { font-size: 1.0625rem; text-align: center; margin-bottom: 8px; }
+  .bars > div { display: flex; align-items: center; gap: 8px; }
+  .bars > div:first-child { justify-content: flex-end; }
+  i { display: block; height: 46px; background: var(--base); flex: none; }
+  .neg { background: var(--mark); }
+  b { font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .eg { margin-top: 8px; }
+  .eg p { color: var(--soft); font-size: .9375rem; line-height: 1.6; overflow-wrap: anywhere; }
+</style>

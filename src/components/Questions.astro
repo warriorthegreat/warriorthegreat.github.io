@@ -1,6 +1,7 @@
 ---
 import Isrc from './Isrc.astro';
 import EntryChart from './EntryChart.astro';
+import Words from './Words.astro';
 const topics = [
   ['音樂', '一組歌曲代碼，記錄了哪些資訊？'],
   ['投資', '換個進場時間，結果還一樣嗎？'],
@@ -40,13 +41,9 @@ const most = trades[3][1];
     </section>
     <section role="tabpanel" id="q-3" aria-labelledby="q-tab-3" tabindex="0" hidden>
       <p class="q">{topics[3][1]}</p>
-      <h2>把大量標題，整理成正向與負向的關鍵詞</h2>
-      <dl>
-        <dt>資料</dt><dd>Reddit 的 Stocks 看板熱門文章標題</dd>
-        <dt>做法</dt><dd>用 Python 抓取，再用 AI 分析文字的情感傾向</dd>
-        <dt>產出</dt><dd>正向與負向的關鍵詞</dd>
-      </dl>
-      <p class="note">Python 程式設計基礎課程的期末專案。</p>
+      <h2>三個月後，<span style="white-space:nowrap">熱門標題的用詞</span>由正轉負</h2>
+      <Words />
+      <p class="note">Reddit 的 Stocks 看板，兩個時間點各 100 則熱門標題，由 AI 標記後逐詞核對。Python 課程的小組期末專案，非投資建議。</p>
     </section>
   </div>
 </div>
@@ -83,6 +80,7 @@ const most = trades[3][1];
   .panels { background: #fff; padding: clamp(24px, 2.4vw, 36px) clamp(24px, 3vw, 44px); min-height: 486px; }
   .q { display: none; }
   h2 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); margin-bottom: 22px; }
+  .panels :global(.words) + .note { margin-top: 18px; }
   .note { color: var(--soft); font-size: .9375rem; line-height: 1.7; }
   .bars { display: grid; gap: 22px; margin-block: 36px 32px; }
   .bars li { display: grid; grid-template-columns: 4em minmax(0, 1fr) 3.4em; gap: 14px; align-items: center; font-variant-numeric: tabular-nums; }
@@ -90,8 +88,6 @@ const most = trades[3][1];
   .bars i { background: var(--base); }
   .bars .extra { background: var(--mark); }
   .n { text-align: right; font-weight: 500; }
-  dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 22px 16px; font-size: 1.25rem; margin-block: 40px; }
-  dt { color: var(--soft); }
   @media (max-width: 860px) {
     .questions { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .tabs { grid-template-columns: repeat(4, auto); gap: 0; }
@@ -99,6 +95,5 @@ const most = trades[3][1];
     .tabs span { display: none; }
     .q { display: block; color: var(--soft); }
     .panels { margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); min-height: 0; }
-    dl { font-size: 1.0625rem; }
   }
 </style>

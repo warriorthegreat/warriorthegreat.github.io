@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Network from '../../components/Network.astro';
+import Words from '../../components/Words.astro';
 import Fee from '../../components/Fee.astro';
 import rolling from '../../assets/quant-rolling.png';
 import { getProjects } from '../../data/content';
@@ -22,6 +23,7 @@ const { Content } = await render(project);
   {art === 'music' && <div class="show"><h2>五張專輯中，有三張靠兩位創作者相連</h2><Network /><p>深色圓點是專輯，周圍每一點是一位創作者。20 首範例歌曲，不含唱片公司。</p></div>}
   {art === 'chart' && <div class="show stone"><Image src={rolling} alt="分析儀的一年期滾動報酬折線圖，比較範例組合與 0050" width={860} quality={92} /><p>內建範例的實際畫面，2026 年 12 月 24 日。</p></div>}
   {art === 'routes' && <div class="show"><Fee /></div>}
+  {art === 'words' && <div class="show"><h2>三個月後，<span style="white-space:nowrap">熱門標題的用詞</span>由正轉負</h2><Words full /><p>長條是不重複的詞數。兩個時間點各 100 則 Stocks 看板熱門標題。</p></div>}
   <div class="body">
     <dl><dt>角色</dt><dd>{role}</dd><dt>工具</dt><dd>{tags.join('、')}</dd></dl>
     <article class="prose"><Content /><p><a href="/projects/">看其他作品</a></p></article>
@@ -32,7 +34,7 @@ const { Content } = await render(project);
   .show > :global(*) { max-width: 900px; margin-inline: auto; }
   .show h2 { margin-bottom: 36px; font-size: clamp(1.5rem, 2.6vw, 2.25rem); }
   .show img { border: 18px solid #fff; width: 100%; }
-  .show p { color: var(--soft); font-size: .9375rem; margin-top: 14px; }
+  .show > p { color: var(--soft); font-size: .9375rem; margin-top: 14px; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, .5fr); gap: 40px clamp(32px, 6vw, 100px); padding: clamp(48px, 7vw, 110px) var(--edge) var(--gap); }
   dl { align-self: start; }
   dt { color: var(--soft); }

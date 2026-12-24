@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Network from '../../components/Network.astro';
+import Words from '../../components/Words.astro';
 import Fee from '../../components/Fee.astro';
 import rolling from '../../assets/quant-rolling.png';
 import { getProjects } from '../../data/content';
@@ -9,7 +10,7 @@ const projects = await getProjects();
 ---
 <Base title="作品" description="張焜傑的作品：金曲獎創作者關聯、投資組合分析、匯率計算與情感分析。">
   <div class="head"><h1>作品</h1></div>
-  {projects.map((p) => <section class:list={['work', p.id === 'quant-portfolio-analyzer' && 'stone', !['music', 'chart', 'routes'].includes(p.data.art) && 'solo']}>
+  {projects.map((p) => <section class:list={['work', p.id === 'quant-portfolio-analyzer' && 'stone', p.data.art === 'words' && 'stone']}>
     <div>
       <h2><a href={`/projects/${p.id}/`}>{p.data.title}</a></h2>
       <p class="lead">{p.data.summary}</p>
@@ -18,12 +19,11 @@ const projects = await getProjects();
     {p.data.art === 'music' && <Network />}
     {p.data.art === 'chart' && <Image src={rolling} alt="分析儀的一年期滾動報酬折線圖" width={860} quality={92} />}
     {p.data.art === 'routes' && <Fee />}
+    {p.data.art === 'words' && <Words />}
   </section>)}
 </Base>
 <style>
   .work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px clamp(40px, 7vw, 120px); align-items: center; padding: clamp(64px, 8vw, 120px) var(--edge); }
-  .solo { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
-  .solo h2 { font-weight: 300; font-size: clamp(1.875rem, 4.3vw, 4rem); }
   .work > img { width: 100%; border: 18px solid #fff; }
   dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 6px 12px; margin-top: 28px; }
   dt { color: var(--soft); }
