@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Questions from '../components/Questions.astro';
-import IsrcMap from '../components/IsrcMap.astro';
+import Credits from '../components/Credits.astro';
 import Fee from '../components/Fee.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import { getArticles } from '../data/content';
@@ -25,15 +25,16 @@ const path = [
 
   <section class="band research" id="work">
     <div>
-      <h2>把 ISRC 歌曲資料，建成可以查詢的關聯</h2>
-      <p class="lead">這是我在臺大 SNA Lab 參與的研究工作。</p>
+      <h2>一首歌的背後，誰做了什麼？</h2>
+      <p class="lead">我把 ISRC 歌曲資料整理成可以查詢的關聯。在 20 首範例歌曲中，有 23 位創作者身兼兩種以上工作。</p>
       <dl>
-        <dt>資料</dt><dd>已完成 ISRC 歌曲資料的蒐集</dd>
-        <dt>建模</dt><dd>規劃 ER model，定義資料之間的關係</dd>
-        <dt>儲存</dt><dd>存進 Neo4j 圖形資料庫</dd>
+        <dt>資料</dt><dd>國家圖書館 ISRC 系統，金曲獎入圍歌曲</dd>
+        <dt>角色</dt><dd>在臺大 SNA Lab 主導蒐集、人名整理架構與資料庫設計</dd>
+        <dt>工具</dt><dd>Python、Selenium、Neo4j</dd>
       </dl>
+      <div class="actions"><a class="button" href="/projects/isrc-knowledge-graph/">看完整做法</a></div>
     </div>
-    <IsrcMap />
+    <Credits />
   </section>
 
   <section class="quant stone">

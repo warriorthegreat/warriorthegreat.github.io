@@ -49,7 +49,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .prose li::marker { color: var(--link); }
 .prose blockquote { margin-inline: 0; padding: 18px 24px; background: var(--stone); }
 .prose code { background: var(--stone); padding: .12em .4em; font-size: .9em; overflow-wrap: anywhere; }
-.prose pre { overflow-x: auto; padding: 20px; line-height: 1.6; }
+.prose pre { background: var(--stone) !important; overflow-x: auto; padding: 20px; line-height: 1.6; }
 .prose pre code { background: none; padding: 0; overflow-wrap: normal; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { border-bottom: 1px solid #d3dae4; padding: 10px 22px 10px 0; text-align: left; vertical-align: top; }

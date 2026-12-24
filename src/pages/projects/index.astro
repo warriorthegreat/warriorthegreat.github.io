@@ -1,19 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Network from '../../components/Network.astro';
 import Fee from '../../components/Fee.astro';
 import rolling from '../../assets/quant-rolling.png';
 import { getProjects } from '../../data/content';
 const projects = await getProjects();
 ---
-<Base title="作品" description="張焜傑的作品：投資組合分析、匯率計算與情感分析。">
+<Base title="作品" description="張焜傑的作品：金曲獎創作者關聯、投資組合分析、匯率計算與情感分析。">
   <div class="head"><h1>作品</h1></div>
-  {projects.map((p) => <section class:list={['work', p.id === 'quant-portfolio-analyzer' && 'stone', !['chart', 'routes'].includes(p.data.art) && 'solo']}>
+  {projects.map((p) => <section class:list={['work', p.id === 'quant-portfolio-analyzer' && 'stone', !['music', 'chart', 'routes'].includes(p.data.art) && 'solo']}>
     <div>
       <h2><a href={`/projects/${p.id}/`}>{p.data.title}</a></h2>
       <p class="lead">{p.data.summary}</p>
       <dl><dt>角色</dt><dd>{p.data.role}</dd><dt>工具</dt><dd>{p.data.tags.join('、')}</dd></dl>
     </div>
+    {p.data.art === 'music' && <Network />}
     {p.data.art === 'chart' && <Image src={rolling} alt="分析儀的一年期滾動報酬折線圖" width={860} quality={92} />}
     {p.data.art === 'routes' && <Fee />}
   </section>)}
@@ -25,6 +27,5 @@ const projects = await getProjects();
   .work > img { width: 100%; border: 18px solid #fff; }
   dl { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); gap: 6px 12px; margin-top: 28px; }
   dt { color: var(--soft); }
-  .stone.work { padding-top: clamp(8px, 1vw, 16px); }
   @media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .work > img { border-width: 10px; } }
 </style>

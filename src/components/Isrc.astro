@@ -1,13 +1,13 @@
 ---
 const parts = [
-  ['AA', '國碼', '早期對應國家或地區，現在由管理機構統一配發。'],
-  ['6Q7', '登錄者碼', '說明是哪個單位為這份錄音申請代碼。'],
-  ['20', '年份', '配發代碼的年份，只取西元年的後兩碼。'],
-  ['00047', '編號', '同一個登錄者在同一年內，不重複的流水號。'],
+  ['TW', '國碼', '早期對應國家或地區，現在由管理機構統一配發。'],
+  ['A47', '登錄者碼', '說明是哪個單位為這份錄音申請代碼。'],
+  ['24', '年份', '配發代碼的年份，只取西元年的後兩碼。'],
+  ['13007', '編號', '同一個登錄者在同一年內，不重複的流水號。'],
 ];
 ---
 <div class="isrc">
-  <div class="code" role="group" aria-label="ISRC 示範代碼，選擇一段查看說明">
+  <div class="code" role="group" aria-label="〈WHY WOULD YOU〉的 ISRC 代碼，選擇一段查看說明">
     {parts.map(([code, name], i) => <button type="button" id={`isrc-${i}`} aria-pressed={i === 1 ? 'true' : 'false'} aria-label={`${name} ${code}`}>{code}<small>{name}</small></button>)}
   </div>
   <div class="notes" aria-live="polite">
@@ -25,7 +25,7 @@ const parts = [
 <style>
   .isrc { container-type: inline-size; }
   .code { display: flex; gap: 1.6cqi; margin-left: -.04em; }
-  button { font: inherit; font-size: clamp(2rem, 13.4cqi, 8rem); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding: 0 .04em .06em; border: 0; background: none; color: #8494a9; cursor: pointer; border-bottom: clamp(3px, .5vw, 7px) solid transparent; transition: color .2s; }
+  button { font: inherit; font-size: clamp(1.875rem, 13cqi, 7.75rem); font-weight: 300; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding: 0 .04em .06em; border: 0; background: none; color: #8494a9; cursor: pointer; border-bottom: clamp(3px, .5vw, 7px) solid transparent; transition: color .2s; }
   small { display: block; font-size: clamp(.875rem, 2.4cqi, 1.125rem); font-weight: 400; letter-spacing: 0; line-height: 1.6; padding-bottom: 6px; color: var(--soft); }
   button[aria-pressed='true'] small { color: var(--ink); font-weight: 500; }
   button:hover { color: var(--soft); }

@@ -1,0 +1,53 @@
+---
+// 選一首歌，看每位創作者擔任哪些工作
+import data from '../data/isrc-sample.json';
+const { roles, songs } = data;
+---
+<div class="credits">
+  <div class="songs" role="group" aria-label="選擇一首歌">
+    {songs.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.title}</button>)}
+  </div>
+  {songs.map((s, i) => <div class="song" hidden={i !== 0}>
+    <table>
+      <caption>專輯《{s.album}》，ISRC {s.isrc}</caption>
+      <thead><tr><td></td>{roles.map((r) => <th scope="col">{r}</th>)}</tr></thead>
+      <tbody>{s.people.map(([name, own]) => {
+        const has = own as number[], first = Math.min(...has), last = Math.max(...has), many = has.length > 1;
+        return <tr class:list={{ many }}><th scope="row">{name}</th>{roles.map((r, n) =>
+          <td class:list={[n > first && n <= last && 'left', n >= first && n < last && 'right']}>{has.includes(n) && <i role="img" aria-label={r}></i>}</td>)}</tr>;
+      })}</tbody>
+    </table>
+  </div>)}
+  <p class="key"><i></i>紅色是在這首歌身兼兩種以上工作的人。</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.credits').forEach((box) => {
+    const buttons = [...box.querySelectorAll('button')], songs = [...box.querySelectorAll<HTMLElement>('.song')];
+    buttons.forEach((b, i) => b.addEventListener('click', () => buttons.forEach((x, j) => {
+      x.setAttribute('aria-pressed', String(i === j));
+      songs[j].hidden = i !== j;
+    })));
+  });
+</script>
+<style>
+  .songs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 18px; }
+  button { font: inherit; min-height: 44px; padding: 4px 0; color: var(--soft); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+  button:hover { color: var(--ink); }
+  button[aria-pressed='true'] { color: var(--ink); font-weight: 500; border-color: var(--ink); }
+  .song { min-height: 344px; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  caption { text-align: left; color: var(--soft); font-size: .9375rem; padding-bottom: 14px; }
+  thead td { width: 34%; }
+  thead th { font-weight: 400; color: var(--soft); font-size: .9375rem; }
+  tbody th { text-align: left; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; padding-right: 8px; }
+  tbody .many th { font-weight: 500; }
+  tbody tr { height: 48px; }
+  tbody td { position: relative; padding: 0; --c: var(--base); }
+  .many td { --c: var(--mark); }
+  td i, .key i { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--c, var(--mark)); }
+  td i { position: relative; margin: auto; }
+  .left::before, .right::after { content: ''; position: absolute; top: calc(50% - 1px); width: 50%; height: 2px; background: var(--c); }
+  .left::before { left: 0; } .right::after { right: 0; }
+  .key { display: flex; align-items: center; gap: 10px; color: var(--soft); font-size: .9375rem; margin-top: 12px; }
+  .key i { flex: none; width: 12px; height: 12px; }
+</style>
