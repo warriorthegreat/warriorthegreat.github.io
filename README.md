@@ -15,4 +15,4 @@
 | 首頁文字 | `src/pages/index.astro` |
 | 顏色與字級 | `src/styles/global.css` |
 
-合併到 `main` 之前，必須先設定以 GitHub Actions 建置並發布，否則線上網站會無法正常顯示。
+推送到 `main` 後，GitHub Actions 會自動建置並發布網站，通常需要幾分鐘。

@@ -5,6 +5,7 @@ role: 協助臺大 SNA Lab 完成，由我主導資料爬取、權威控制架�
 order: 0
 tags: [Python, Selenium, Pandas, Neo4j]
 art: music
+repo: https://github.com/warriorthegreat/isrc-music-knowledge-graph
 ---
 
 ## 專案背景

@@ -5,6 +5,7 @@ role: 六人小組專案。負責專案規劃、AI 分析模組與成果發表�
 order: 3
 tags: [Python, Groq API, Llama 3, Tkinter]
 art: words
+repo: https://github.com/warriorthegreat/reddit-stock-sentiment
 ---
 
 ## 想解決的問題
