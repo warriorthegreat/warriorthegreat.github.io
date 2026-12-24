@@ -9,12 +9,12 @@ const jobs = [
 ---
 <Base title="關於我" description="張焜傑（Alvin）的學歷、工作經驗、實習與修課紀錄。">
   <div class="page-head"><div class="wrap top">
-    <img src="/image.jpeg" alt="張焜傑的照片" width="400" height="400" />
+    <img src="/about.jpg" alt="張焜傑的照片" width="640" height="640" />
     <div><h1>{p.home.name}</h1><p class="lead">{p.home.subtitle}</p></div>
   </div></div>
   <div class="wrap">
     <section><h2>關於我</h2><div class="prose">{p.about.map((t) => <p>{t}</p>)}</div></section>
-    <section><h2>學歷</h2><div>{p.education.map((e) => <div class="item"><h3>{e.degree}</h3><p>{e.school}</p><p class="when">{e.period}</p></div>)}</div></section>
+    <section><h2>學歷</h2><div>{p.education.map((e) => <div class="item"><h3>{e.degree}</h3><p>{e.school}</p><p class="when">{e.period}</p>{'note' in e && <p>{e.note}</p>}</div>)}</div></section>
     {jobs.map((j) => <section><h2>{j.title}</h2><div>{j.list.map((e) => <div class="item">
       <h3>{e.role}</h3><p class="when">{e.period}</p>
       {e.description && <p>{e.description}</p>}

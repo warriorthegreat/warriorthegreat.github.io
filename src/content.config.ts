@@ -29,7 +29,7 @@ const projects = defineCollection({
     role: z.string(),
     order: z.number(),
     tags: z.array(z.string()).default([]),
-    art: z.enum(['chart', 'routes', 'words', 'room']),
+    art: z.enum(['chart', 'routes', 'words']),
     link: z.string().optional(),
     linkText: z.string().default('開啟工具'),
     repo: z.string().url().optional(),

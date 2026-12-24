@@ -1,5 +1,5 @@
 ---
-interface Props { kind: 'chart' | 'routes' | 'words' | 'room' }
+interface Props { kind: 'chart' | 'routes' | 'words' }
 const { kind } = Astro.props;
 ---
 <svg class="art" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -28,15 +28,5 @@ const { kind } = Astro.props;
       : <rect x="320" y={y} width={w} height="30" fill="#0a4fc4" />)}
     <text x="70" y="62" font-size="26" font-weight="700" fill="#a93322">負向</text>
     <text x="518" y="62" font-size="26" font-weight="700" fill="#073a94">正向</text>
-  </Fragment>}
-  {kind === 'room' && <Fragment>
-    <rect width="640" height="320" fill="#f2d9c4" />
-    <rect y="250" width="640" height="70" fill="#b9805b" />
-    <rect x="70" y="50" width="120" height="100" fill="#fff" /><circle cx="130" cy="112" r="30" fill="#e2553d" /><path d="M70 150v-22l40-18 36 24 44-16v32z" fill="#0a4fc4" />
-    <path d="M210 160q0-26 26-26h188q26 0 26 26v60H210z" fill="#073a94" />
-    <path d="M184 190q0-18 20-18t20 18v24h212v-24q0-18 20-18t20 18v68H184z" fill="#0a4fc4" />
-    <path d="M204 258h14v18h-14zM442 258h14v18h-14z" fill="#12161d" />
-    <rect x="262" y="164" width="54" height="50" rx="6" fill="#ffc833" transform="rotate(-8 289 189)" />
-    <path d="M556 118h6v156h-6zM534 270h50v8h-50z" fill="#12161d" /><path d="M530 122l14-56h30l14 56z" fill="#ffc833" />
   </Fragment>}
 </svg>
