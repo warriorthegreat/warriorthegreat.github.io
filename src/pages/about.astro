@@ -9,7 +9,7 @@ const jobs = [
 ---
 <Base title="關於我" description="張焜傑（Alvin）的學歷、工作經驗、實習與修課紀錄。">
   <div class="page-head"><div class="wrap top">
-    <img src="/about.jpg" alt="張焜傑的照片" width="640" height="640" />
+    <img src="/about.jpg" alt="張焜傑的照片" width="720" height="900" />
     <div><h1>{p.home.name}</h1><p class="lead">{p.home.subtitle}</p></div>
   </div></div>
   <div class="wrap">
@@ -26,7 +26,7 @@ const jobs = [
 </Base>
 <style>
   .top { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px; }
-  .top img { width: 150px; height: 150px; border-radius: 10px; }
+  .top img { width: clamp(180px, 24vw, 240px); height: auto; border-radius: 10px; }
   .top div { flex: 1 1 280px; }
   h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
   section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px 48px; padding-block: 44px; }
