@@ -1,0 +1,87 @@
+---
+// 訪客按下「同意」後，才載入 Google Analytics 和 Microsoft Clarity。
+import ids from '../data/analytics.json';
+---
+<section class="consent" aria-label="網站統計設定" data-ga={ids.ga} data-clarity={ids.clarity} tabindex="-1" hidden>
+  <p>我想用 Google Analytics 和 Microsoft Clarity 了解網站的使用情況，包括瀏覽的頁面、點擊和捲動。你同意後才會啟用。<a href="/privacy/">隱私說明</a></p>
+  <div><button type="button" data-choice="no">不同意</button><button type="button" data-choice="yes">同意</button></div>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('.consent')!;
+  const { ga, clarity } = box.dataset;
+  const KEY = 'analytics-consent';
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const w = window as any;
+  let loaded = false;
+
+  function read() { try { return localStorage.getItem(KEY); } catch { return null; } }
+  function save(value: string) { try { localStorage.setItem(KEY, value); } catch { /* 無法儲存時，下次再詢問 */ } }
+
+  function addScript(src: string) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.append(s);
+  }
+
+  function load() {
+    if (loaded || isLocal) return; // 本機預覽不計入統計
+    loaded = true;
+    if (ga) {
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      w.gtag('js', new Date());
+      w.gtag('config', ga, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      addScript(`https://www.googletagmanager.com/gtag/js?id=${ga}`);
+    }
+    if (clarity) {
+      w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+      w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      addScript(`https://www.clarity.ms/tag/${clarity}`);
+    }
+  }
+
+  function clearCookies() {
+    for (const item of document.cookie.split(';')) {
+      const name = item.split('=')[0].trim();
+      if (!/^(_ga|_clck|_clsk)/.test(name)) continue;
+      for (const domain of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname}`])
+        document.cookie = `${name}=; max-age=0; path=/${domain}`;
+    }
+  }
+
+  box.addEventListener('click', (e) => {
+    const choice = (e.target as HTMLElement).dataset.choice;
+    if (!choice) return;
+    save(choice);
+    box.hidden = true;
+    if (choice === 'yes') return load();
+    if (loaded) {
+      // 改為不同意：停止統計、清除 cookie，再重新整理讓程式完全卸載
+      w[`ga-disable-${ga}`] = true;
+      w.clarity?.('consent', false);
+      clearCookies();
+      location.reload();
+    }
+  });
+
+  document.querySelectorAll('[data-consent-open]').forEach((b) =>
+    b.addEventListener('click', () => { box.hidden = false; box.focus(); }));
+
+  const saved = read();
+  if (saved === 'yes') load();
+  else {
+    clearCookies();
+    if (saved !== 'no') box.hidden = false;
+  }
+</script>
+<style>
+  .consent { position: fixed; inset: auto 0 0; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 18px var(--edge); background: #fff; border-top: 2px solid var(--ink); }
+  .consent[hidden] { display: none; }
+  p { max-width: 46rem; font-size: 1rem; line-height: 1.7; }
+  div { display: flex; gap: 12px; flex: none; }
+  button { min-height: 48px; min-width: 104px; padding: 6px 20px; font: inherit; font-weight: 500; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); cursor: pointer; }
+  button:hover { background: var(--stone); }
+  @media (max-width: 760px) { .consent { flex-direction: column; align-items: stretch; } button { flex: 1; } }
+</style>

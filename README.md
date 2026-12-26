@@ -13,6 +13,7 @@
 | 專案 | `src/content/projects/` |
 | 學經歷與聯絡方式 | `src/data/profile.json` |
 | 首頁文字 | `src/pages/index.astro` |
+| 統計工具編號（GA4、Clarity） | `src/data/analytics.json` |
 | 顏色與字級 | `src/styles/global.css` |
 
 推送到 `main` 後，GitHub Actions 會自動建置並發布網站，通常需要幾分鐘。
