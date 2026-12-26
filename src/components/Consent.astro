@@ -1,15 +1,17 @@
 ---
-// 訪客按下「同意」後，才載入 Google Analytics 和 Microsoft Clarity。
+// 訪客按下「同意」後，才載入 analytics.json 中有編號的統計工具。
 import ids from '../data/analytics.json';
+const tools = [ids.ga && 'Google Analytics', ids.clarity && 'Microsoft Clarity'].filter(Boolean).join(' 和 ');
 ---
 <section class="consent" aria-label="網站統計設定" data-ga={ids.ga} data-clarity={ids.clarity} tabindex="-1" hidden>
-  <p>我想用 Google Analytics 和 Microsoft Clarity 了解網站的使用情況，包括瀏覽的頁面、點擊和捲動。你同意後才會啟用。<a href="/privacy/">隱私說明</a></p>
+  <p>我想用 {tools} 了解網站的使用情況，包括瀏覽的頁面、點擊和捲動。你同意後才會啟用。<a href="/privacy/">隱私說明</a></p>
   <div><button type="button" data-choice="no">不同意</button><button type="button" data-choice="yes">同意</button></div>
 </section>
 <script>
   const box = document.querySelector<HTMLElement>('.consent')!;
   const { ga, clarity } = box.dataset;
-  const KEY = 'analytics-consent';
+  // 工具有增減時，重新詢問訪客
+  const KEY = `analytics-consent${ga ? '-ga' : ''}${clarity ? '-clarity' : ''}`;
   const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
   const w = window as any;
   let loaded = false;
